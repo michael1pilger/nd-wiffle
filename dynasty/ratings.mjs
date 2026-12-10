@@ -1,5 +1,5 @@
 // v0.2: league-relative talent model. Offsets are on the PA log-odds scale.
-import {clamp,battingValue,pitchingValue,overall,BASE} from './engine.mjs?v=0.6.0';
+import {clamp,battingValue,pitchingValue,overall,BASE} from './engine.mjs?v=0.7.0';
 const keys=['walk','k','hit','hr'];
 const n=v=>Number(v)||0;
 const sum=(rs,k)=>rs.reduce((s,r)=>s+n(r[k]),0);

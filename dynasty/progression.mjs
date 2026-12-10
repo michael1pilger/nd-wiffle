@@ -1,6 +1,6 @@
 // Series-level development: one credit per completed series; no PA farming.
-import {clamp,totals,overall} from './engine.mjs?v=0.6.0';
-import {ratings,attendanceRating} from './ratings.mjs?v=0.6.0';
+import {clamp,totals,overall} from './engine.mjs?v=0.7.0';
+import {ratings,attendanceRating} from './ratings.mjs?v=0.7.0';
 export const XP_PER_LEVEL=250;
 export const playerSkills={contact:['bat','hit',1],power:['bat','hr',1],discipline:['bat','walk',1],avoidK:['bat','k',-1],control:['pit','walk',-1],strikeout:['pit','k',1],suppression:['pit','hit',-1],powerSuppression:['pit','hr',-1],field:null,clutch:null,consistency:null,commitment:null};
 export const managerSkills=['scouting','clutchLeadership','motivation','chemistry','tactics','negotiation'];

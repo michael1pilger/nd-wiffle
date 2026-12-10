@@ -1,7 +1,7 @@
-import {eligibleEvidence} from './roster-history.mjs?v=0.6.0';
-import {rng,clamp,overall,totals} from './engine.mjs?v=0.6.0';
-import {buildRatingModel,generateProspect,ratings,valueAt,displayRating} from './ratings.mjs?v=0.6.0';
-import {sourceRecords,active,teamId,INITIAL,advanceDraft} from './data.mjs?v=0.6.0';
+import {eligibleEvidence} from './roster-history.mjs?v=0.7.0';
+import {rng,clamp,overall,totals} from './engine.mjs?v=0.7.0';
+import {buildRatingModel,generateProspect,ratings,valueAt,displayRating} from './ratings.mjs?v=0.7.0';
+import {sourceRecords,active,teamId,INITIAL,advanceDraft} from './data.mjs?v=0.7.0';
 const n=x=>Number(x)||0;
 export const confirmedReturners={2025:['andrew_borgie']};
 export function returningCandidates(src,year){if(year<=2021)return [];const {br,pr,rosters}=sourceRecords(src),rows=eligibleEvidence(src,[...rosters,...br,...pr]),valid=x=>active(+x.Season).includes(teamId(x.Team_ID||x.Team));const current=new Set(rows.filter(x=>+x.Season===year&&valid(x)).map(x=>x.Player_ID));const prior=new Set(rows.filter(x=>+x.Season===year-1&&valid(x)).map(x=>x.Player_ID));return src.staticData.players.filter(p=>prior.has(p.Player_ID)&&!current.has(p.Player_ID)&&+p.Class_Year>=year).map(p=>({id:p.Player_ID,name:p.Name,classYear:+p.Class_Year,confirmed:!src.rosterLists?.[year]&&(confirmedReturners[year]||[]).includes(p.Player_ID)})).sort((a,b)=>a.name.localeCompare(b.name));}

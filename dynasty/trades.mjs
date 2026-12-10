@@ -1,5 +1,5 @@
-import {openSlots,ownerOf,pickKey} from './picks.mjs?v=0.6.0';
-import {standings} from './engine.mjs?v=0.6.0';
+import {openSlots,ownerOf,pickKey} from './picks.mjs?v=0.7.0';
+import {standings} from './engine.mjs?v=0.7.0';
 export function tradeOpen(u){return !u.champion&&!u.results.some(s=>s.playoff)&&(!u.draftState.complete||u.results.filter(s=>!s.playoff).length<u.schedule.pairs.length);}
 const findTeam=(u,id)=>u.teams.find(t=>t.id===id);
 export function tradeYears(u,a,b){const team=findTeam(u,b),cap=team?.players.find(p=>p.id===team.captain);return Array.from({length:Math.max(1,cap?.remaining||1)},(_,i)=>u.year+i);}
