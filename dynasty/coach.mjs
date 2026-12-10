@@ -1,4 +1,4 @@
-import {rng,lineup,pitchingValue,seriesSteps,standings,draftOrder} from './engine.mjs?v=0.3.0';
+import {rng,lineup,pitchingValue,seriesSteps,standings,draftOrder} from './engine.mjs?v=0.4.0';
 export function getOrders(team){const ids=team.players.map(p=>p.id);const complete=(order,defaultOrder)=>[...new Set([...(order||[]).filter(id=>ids.includes(id)),...defaultOrder])];return {battingOrder:complete(team.battingOrder,lineup(team.players).map(p=>p.id)),pitchingOrder:complete(team.pitchingOrder,[...team.players].sort((a,b)=>pitchingValue(b)-pitchingValue(a)||a.id.localeCompare(b.id)).map(p=>p.id))};}
 export function setOrder(team,key,ids){if(!['battingOrder','pitchingOrder'].includes(key)||ids.length!==team.players.length||new Set(ids).size!==ids.length||ids.some(id=>!team.players.some(p=>p.id===id)))throw Error('Order must contain each roster player exactly once');team[key]=[...ids];}
 export function nextMatch(u){const regular=u.results.filter(s=>!s.playoff).length;if(regular<u.schedule.pairs.length){const [a,b]=u.schedule.pairs[regular];return {a,b,length:3,playoff:false,round:null};}

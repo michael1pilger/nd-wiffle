@@ -1,5 +1,5 @@
 // ND Wiffle Dynasty: deterministic, isolated plate-appearance engine.
-export const VERSION='0.3.0';
+export const VERSION='0.4.0';
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export function rng(seed=1){let state=(Number(seed)>>>0)||1;return {next(){state=(state+0x6D2B79F5)>>>0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296},get state(){return state}}}
 export const shuffle=(xs,r)=>{const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(r.next()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -26,7 +26,7 @@ export function advance(bases,ev,batter,r,outs){const scored=[];let next=[null,n
  else if(['1B','2B','3B'].includes(ev)){const n=Number(ev[0]);for(let i=2;i>=0;i--){const runner=bases[i];if(!runner)continue;let j=i+n;if(j<3&&n<3&&r.next()<(outs===2?.43:.28)&&!next[j+1])j++;if(j>=3)score(runner);else next[j]=runner}next[n-1]=batter;}
  else {next=[...bases];if(ev==='OUT'&&outs<2&&bases[0]&&r.next()<.10){next[0]=null;extraOut=1;}else if(ev==='OUT'&&outs<2&&bases[2]&&r.next()<.18){score(bases[2]);next[2]=null;}}
  return {bases:next,scored,extraOut};}
-export function* gameSteps(away,home,{r,base=BASE,length=3,game=1,usage={},approach={},keepLog=false,controlTeam=null}={}){
+export function* gameSteps(away,home,{r,base=BASE,length=3,game=1,usage={},approach={},keepLog=false,controlTeam=null,seriesScore=null}={}){
  const teams=[away,home],orders=teams.map(t=>lineup(t.players,t.battingOrder)),score=[0,0],idx=[0,0],bat={},pit={},log=[],allowed=[{H:0,BB:0},{H:0,BB:0}],pitchers=[new Set(),new Set()];
  for(const order of orders)for(const p of order){bat[p.id]=newBat();bat[p.id].GP=1;pit[p.id]=newPit()}
  let inning=1,done=false,reason='regulation',pa=0;const started=[false,false],activePitchers=[null,null];
@@ -42,7 +42,7 @@ export function* gameSteps(away,home,{r,base=BASE,length=3,game=1,usage={},appro
     const b=order[idx[side]++%order.length];let tactic=approach[b.id]||'balanced';
     if(controlTeam&&(teams[side].id===controlTeam||teams[def].id===controlTeam)){
       const defense=teams[def].id===controlTeam;
-      const choice=yield {game,length,inning,side,outs,score:[...score],away:away.id,home:home.id,batter:b.id,batterName:b.name,pitcher:p.id,pitcherName:p.name,defense,bases:bases.map(x=>x?{...x}:null),eligible:defense?eligible.map(q=>({id:q.id,name:q.name,used:usage[q.id]||0,remaining:length===7&&game===7?null:Math.max(0,limits[length]-(usage[q.id]||0))})):[],log:log.slice(-8)};
+      const choice=yield {game,length,inning,side,outs,score:[...score],seriesScore,away:away.id,home:home.id,batter:b.id,batterName:b.name,pitcher:p.id,pitcherName:p.name,defense,batterStats:{...bat[b.id]},pitcherStats:{...pit[p.id]},bases:bases.map(x=>x?{...x,name:order.find(q=>q.id===x.id)?.name||x.id,ghost:!!x.ghost||x.id===b.id}:null),eligible:defense?eligible.map(q=>({id:q.id,name:q.name,used:usage[q.id]||0,remaining:length===7&&game===7?null:Math.max(0,limits[length]-(usage[q.id]||0))})):[],log:log.slice(-8)};
       if(defense&&choice?.pitcher){const replacement=eligible.find(q=>q.id===choice.pitcher);if(!replacement)throw Error('Pitcher not eligible');p=replacement;}
       if(!defense&&['balanced','patient','aggressive','contact'].includes(choice?.approach))tactic=choice.approach;
     }
@@ -66,7 +66,7 @@ export function playGame(away,home,options={}){const gen=gameSteps(away,home,{..
 export function* seriesSteps(away,home,{r,base=BASE,length=3,playoff=false,attendance=true,keepLog=false,controlTeam=null}={}){
  const available=t=>({...t,players:t.players.filter(p=>!attendance||r.next()<(p.attendance??.98)+(playoff?.015:0))});
  const a=available(away),b=available(home),usage={},games=[],wins=[0,0],needed=Math.floor(length/2)+1;
- for(let g=1;g<=length;g++){let result;if(a.players.length<3||b.players.length<3){const w=a.players.length<3&&b.players.length<3?(g===1?0:g===2?1:r.next()<.5?0:1):a.players.length<3?1:0;result={away:a.id,home:b.id,score:w===0?[5,0]:[0,5],reason:'forfeit',bat:{},pit:{},feats:[],innings:0,log:[]}}else result=yield* gameSteps(g%2?a:b,g%2?b:a,{r,base,length,game:g,usage,keepLog,controlTeam});
+ for(let g=1;g<=length;g++){let result;if(a.players.length<3||b.players.length<3){const w=a.players.length<3&&b.players.length<3?(g===1?0:g===2?1:r.next()<.5?0:1):a.players.length<3?1:0;result={away:a.id,home:b.id,score:w===0?[5,0]:[0,5],reason:'forfeit',bat:{},pit:{},feats:[],innings:0,log:[]}}else result=yield* gameSteps(g%2?a:b,g%2?b:a,{r,base,length,game:g,usage,keepLog,controlTeam,seriesScore:g%2?[...wins]:[wins[1],wins[0]]});
  games.push(result);const w=result.score[0]>result.score[1]?result.away:result.home;wins[w===a.id?0:1]++;if(playoff&&Math.max(...wins)>=needed)break}
  return {away:a.id,home:b.id,length,playoff,wins,games,usage,attendance:{[a.id]:a.players.map(p=>p.id),[b.id]:b.players.map(p=>p.id)}};
 }
