@@ -1,108 +1,32 @@
-ND WIFFLE DYNASTY — v0.2.0 ENGINE LAB
-Phase 2: ratings, calibration, scouting and roster-aware drafting
+ND WIFFLE DYNASTY — v0.3.0 COACH MODE
 
-INSTALL
-Merge dynasty/, tests/dynasty/, and README_DYNASTY.txt into the repository root.
-Only Dynasty files and tests are updated. No database migration, no production
-writes, no new API or server storage. The page remains /dynasty/ (unlisted).
+INSTALL: merge dynasty/, tests/dynasty/, functions/_middleware.js and this README into the repository root. The root middleware change is intentional: it skips official HOF script injection on /dynasty and /dynasty/*, preserving the previous behavior elsewhere. Based on the deployed repository's v0.2 files (verified matching Git blob hashes). No SQL, no production writes, no new server storage.
 
-Windows CMD, from your ND Wiffle repository:
-  node --test tests/dynasty/*.test.mjs
+Windows CMD (from your existing ND Wiffle repo):
+  node --test tests/dynasty/engine.test.mjs tests/dynasty/ratings.test.mjs tests/dynasty/coach.test.mjs tests/dynasty/ui.test.mjs
   git status --short
-  git add dynasty tests/dynasty README_DYNASTY.txt
-  git commit -m "Add Dynasty calibrated ratings and roster-aware drafting"
+  git add dynasty tests/dynasty functions/_middleware.js README_DYNASTY.txt
+  git commit -m "Add Dynasty interactive coach mode and historical protections"
   git push origin main
 
-For older Node versions that do not expand wildcard paths on Windows:
-  node --test tests/dynasty/engine.test.mjs tests/dynasty/ratings.test.mjs tests/dynasty/ui.test.mjs
+After deployment: hard-refresh /dynasty/; header COACH MODE / 0.3. Start a fresh universe. Prior export files are not importable yet.
 
-AFTER DEPLOYMENT
-Hard-refresh /dynasty/ and verify ENGINE LAB / 0.2 in the header. Initialize
-2025 or another season. Wait for statistical calibration to finish; the sim
-buttons unlock when training completes. Inspect Roster, player attributes,
-Draft Board and Statistical Calibration. The prospect lab is a sample only;
-it does not add players to the active universe. Reinitialize to use new rules.
-Prior snapshots are not importable yet.
+HISTORICAL PROTECTIONS
+- 2025 Storm: Michael Pilger captain; Jack Glavy confirmed franchise tag. Glavy is removed from the draft pool, and Storm's first open selection is in Round 2.
+- 2025 Zyns: Patrick Sullivan captain; no recorded tag. Patrick Thompson remains eligible for the draft, not automatically retained. 2026 Zyns: Bennett Ruskusky captain; no recorded tag.
+- Read D1 protected roles for 2022–26 using existing public roster API. The five previously confirmed 2026 protections remain defaults if not recorded by the feed.
+- Historical tag data before 2026 are incomplete. Limited 2022–24 duo candidates (Glavy, Cavlovich, Sullivan, Donegan) are preselected only if prior and current static rosters support continuity, and labeled inferred. Other unknown teams default to no protection. Do not treat inference as verified history.
+- Pre-draft review permits changing any team's optional tag from eligible returning roster members. Captains remain locked. A tag consumes the first-round slot. 2021 snake and 2022+ linear unchanged. Draft-pick trades are not implemented in this version.
 
-CHANGES
-* BAT, PIT and OVR are 0–100 league-relative percentile ratings derived from
-  model-based historical player skill. Combined value rewards useful two-way
-  ability, not a simple batting/pitching average. BAT/PIT/OVR and eight skills
-  are displayed, along with estimated POT range, attendance and personality.
-* Player offsets are estimated from regular and available modern playoff
-  records, with season-relative expected counts and prior shrinkage. Missing
-  historical pitcher HR allowed remains unknown rather than zero. Players with
-  fewer than 10 career BF have low emergency-pitching ratings. No fielding data
-  exist, so fielding, attendance, clutch and consistency are provisional.
-* Historical rating reference uses players with 35+ classified PA or 30+ BF
-  (fallback to all profiles if insufficient). OVR is based on combined raw
-  batting and pitching value; min/max reference values correspond to 2/98.
-  This is a proxy for peak talent, not an estimate of an actual player's career
-  ceiling. Historical players receive seeded variation and an age-related
-  starting ability gap. Scouting is an uncertain estimate, not true potential.
-* Prospect lab samples correlated skill profiles and a uniform latent peak
-  percentile. 2% below and 2% above the reference bounds in expectation, 40%
-  two-way players in expectation. The exact counts vary by class. Ratings are
-  rounded for display; tails are tested using unrounded underlying value.
-  Eligibility follows provisional agreed weights 80/5/5/2/4/3/1 percent
-  (four-year, sophomore/junior/senior transfers, five/six/seven-year students).
-  This generator is not yet connected to multi-season recruitment.
-* Automatic draft evaluates current OVR, uncertain potential, batting, roster
-  pitching needs, attendance and estimated eligibility. 2021 is still a snake
-  draft; later years remain linear. Actual user-controlled drafts/trades pending.
-* Calibrate six PA outcome probabilities (walk, strikeout, hit conditional on
-  non-K AB, HR conditional on hit, doubles/triples conditional on non-HR hits)
-  against historical regular-season aggregates. Fit on 18 independent training
-  season runs; report before/after using six separate held-out seeds, not the
-  user's seed. Calibration is run in a worker when available with a main-thread
-  fallback. It does not advance the universe RNG, results, or schedule.
-* Calibration dashboard shows historical / before / held-out fitted / your
-  simulated season. Historical classified PA = AB + BB, as some historical
-  recorded PAs do not reconcile with recorded outcomes. The recorded PA count
-  is shown separately. Run scoring, mercy, extra innings and feats are displayed
-  for sim outputs but are not fitted to historical observed rates yet. The
-  calibration may not improve every season/seed; held-out errors are reported.
+COACH MODE
+- Choose Coach or Auto-draft, then review protections. In Coach mode AI drafts until your next selection. Pick any available player, use AI recommendation, or auto-finish. Calibration runs after draft completion.
+- Manage batting order and pitching priority with up/down controls. All attending players bat; fixed orders during each game. No benching or fatigue. Priority applies to quick sim; legal emergency pitchers are available.
+- Sim next series to advance the league; Coach next series enabled when your team is in the next matchup. During live play, select batting approach or any eligible pitcher before each PA. Pitcher stays in until changed or ineligible. Reentry allowed. Weighted outs displayed; Game 7 unlimited. Sim rest of series uses defaults for remaining decisions. Results commit once at series completion. Can coach regular-season and playoff series. Bulk playoff simulation remains available.
+- Standings, scores, roster, draft, available prospects, calibration and prospect lab tables sortable. Leaders show all players with recorded PA/BF, not a pre-truncated top ten. Rate statistics use aggregate counts. Sort choice retained across re-render; missing values last. Potential ranges sort as text/natural numbers.
+- No real HOF tags are injected; future simulated HOF election system not implemented yet.
 
-DATA AND SAFETY
-Uses existing /assets/data.js and GET-only public history, roster, stats-live
-and schedule endpoints. 2026 requires D1 roster. Historical schedule fallback
-is unchanged. No real stats, player records, ratings or awards are modified.
-Only the selected season is played. The preview is in-memory and JSON export
-is for inspection; no account storage or import/resume yet.
+VALIDATION
+29 Node tests passed (20 original/adapted regression tests + 9 targeted coach tests), including 2025 roster/Glavy, D1 tag reads, tag removal, player conservation, fixed order, pitcher change and reentry, live series single commit, quick simulation, sorting, and HOF middleware isolation. DOM adapter tests cover both manual and automatic drafts, calibration and live coaching controls. Actual Chromium navigation was blocked by the environment (ERR_BLOCKED_BY_ADMINISTRATOR); full visual browser and production D1 verification remain outstanding. The 2025 fixture includes 98 real roster/season stat lines; not full historical careers. Calibrated PA model is preserved, but coach decisions may alter subsequent outcome distributions. Historical ERA/scoring/feat frequency not yet validated. See test-results.txt.
 
-EXPLICIT HISTORICAL CORRECTIONS / GAPS
-- 2021 actual static roster has 19 players; user-supplied draft class has 17.
-  Dan Corcoran and Jack Penney are not part of the 2021 draft in this preview.
-- Yard Goats excluded from 2022/23, franchise active from 2024 (Drunken Sluggers).
-- 2025 Zyns captain Patrick Sullivan; 2026 Bennett Ruskusky; no franchise tag.
-- 2026 recorded protected players: JT Kaiser, Johnny Toole, Joey Thomalla,
-  Will Stevens, Isaac Oswald. 2022–25 tag records not present in supplied D1
-  query output. No tag status is inferred as historical fact. For preview
-  starts in those years, non-captains enter the auto-draft.
-- Historical captain lookup uses canonical names from team pages, with user
-  corrections. Source player IDs resolved through player registry.
-- Historical 2022/23 playoff brackets are approximations after removing Yard
-  Goats. Modern 7-team bracket is implemented. Initial draft pick asset shift
-  helper implements first-round-to-second and second-to-third with tag; actual
-  trade transaction system is not yet implemented.
-
-TESTING
-20 Node tests passed, including the 12 original regression tests, a 20,000
-prospect generation test, a 2025 aggregate stress calibration, all 98 actual
-2025 roster and batting lines with 60 pitching lines, a complete regular
-season and playoffs, and a DOM-adapter smoke test of the real UI module. The
-fixture is a 2025-only snapshot from assets/data.js, not the full historical
-career or live 2026 dataset. Test fixture names are generated from IDs.
-All .mjs files passed node --check. Actual Chromium navigation was blocked by
-this environment; the browser worker was mocked for the DOM test. Real
-Cloudflare/browser execution and D1 responses remain unverified. See
- tests/dynasty/test-results.txt for reproducible outputs.
-
-NOT YET IMPLEMENTED
-Full scoring/ERA/feat distribution calibration; actual development over seasons,
-coach scouting level effects, interactive coach decisions, player mode, draft
-pick transactions, franchise tags beyond known history, captain succession,
-awards, special events, dynamic offseason and account-associated IndexedDB.
-Next: interactive Coach Mode (draft, lineup, pitching management), then the
-offseason and career lifecycle. Keep the current engine isolated until tested
-with the live data and the other historical years.
+OUTSTANDING
+Single-season preview only. No persistent saves, player careers, progression, multi-season graduation/recruitment, actual trades, captain succession, simulated awards/HOF or special events. The next phase is offseason/trade asset handling. Existing historical data limitations and reconstructed 2022/23 schedules/brackets remain unchanged.

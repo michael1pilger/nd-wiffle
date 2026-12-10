@@ -1,5 +1,5 @@
 // ND Wiffle Dynasty: deterministic, isolated plate-appearance engine.
-export const VERSION='0.2.0';
+export const VERSION='0.3.0';
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export function rng(seed=1){let state=(Number(seed)>>>0)||1;return {next(){state=(state+0x6D2B79F5)>>>0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296},get state(){return state}}}
 export const shuffle=(xs,r)=>{const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(r.next()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -17,7 +17,7 @@ const newPit=()=>({Apps:0,Starts:0,BF:0,Outs:0,H:0,BB:0,K:0,HR:0,R:0,ER:0});
 export const battingValue=p=>p.bat.hit-p.bat.k*.45+p.bat.hr*.28+p.bat.walk*.25;
 export const pitchingValue=p=>-p.pit.hit+p.pit.k*.5-p.pit.walk*.55-p.pit.hr*.15;
 export const overall=p=>battingValue(p)+(p.twoWay?pitchingValue(p)*.8:0);
-export function lineup(roster){return [...roster].sort((a,b)=>battingValue(b)-battingValue(a)||a.id.localeCompare(b.id))}
+export function lineup(roster,order=[]){const rank=new Map(order.map((id,i)=>[id,i]));return [...roster].sort((a,b)=>(rank.get(a.id)??Infinity)-(rank.get(b.id)??Infinity)||battingValue(b)-battingValue(a)||a.id.localeCompare(b.id))}
 export function choosePitcher(roster,usage,length,g,inn){return [...roster].filter(p=>canPitch(usage[p.id]||0,length,g,inn)).sort((a,b)=>pitchingValue(b)-pitchingValue(a)||a.id.localeCompare(b.id))[0]}
 // Ghost runners retain the identity and responsible pitcher, but do not occupy a real fielding/batting slot.
 export function advance(bases,ev,batter,r,outs){const scored=[];let next=[null,null,null],extraOut=0;const score=x=>{if(x)scored.push(x)};
@@ -26,20 +26,30 @@ export function advance(bases,ev,batter,r,outs){const scored=[];let next=[null,n
  else if(['1B','2B','3B'].includes(ev)){const n=Number(ev[0]);for(let i=2;i>=0;i--){const runner=bases[i];if(!runner)continue;let j=i+n;if(j<3&&n<3&&r.next()<(outs===2?.43:.28)&&!next[j+1])j++;if(j>=3)score(runner);else next[j]=runner}next[n-1]=batter;}
  else {next=[...bases];if(ev==='OUT'&&outs<2&&bases[0]&&r.next()<.10){next[0]=null;extraOut=1;}else if(ev==='OUT'&&outs<2&&bases[2]&&r.next()<.18){score(bases[2]);next[2]=null;}}
  return {bases:next,scored,extraOut};}
-export function playGame(away,home,{r,base=BASE,length=3,game=1,usage={},approach={},keepLog=false}={}){
- const teams=[away,home],orders=teams.map(t=>lineup(t.players)),score=[0,0],idx=[0,0],bat={},pit={},log=[],allowed=[{H:0,BB:0},{H:0,BB:0}],pitchers=[new Set(),new Set()];
+export function* gameSteps(away,home,{r,base=BASE,length=3,game=1,usage={},approach={},keepLog=false,controlTeam=null}={}){
+ const teams=[away,home],orders=teams.map(t=>lineup(t.players,t.battingOrder)),score=[0,0],idx=[0,0],bat={},pit={},log=[],allowed=[{H:0,BB:0},{H:0,BB:0}],pitchers=[new Set(),new Set()];
  for(const order of orders)for(const p of order){bat[p.id]=newBat();bat[p.id].GP=1;pit[p.id]=newPit()}
- let inning=1,done=false,reason='regulation',pa=0;const started=[false,false];
+ let inning=1,done=false,reason='regulation',pa=0;const started=[false,false],activePitchers=[null,null];
  if(orders.some(o=>o.length<3))throw Error('Use playSeries for forfeits');
  while(!done){for(let side=0;side<2&&!done;side++){
    if(inning>=3&&side===1&&score[1]>score[0]){done=true;break}
    const def=1-side,order=orders[side],field=orders[def].slice(0,9).reduce((s,p)=>s+(p.field||50),0)/Math.min(9,orders[def].length);
    let outs=0,bases=[null,null,null];if(inning>3){const previous=order[(idx[side]+order.length-1)%order.length];bases[1]={id:previous.id,pitcher:null,automatic:true}}
    while(outs<3&&!done){
-    const p=choosePitcher(orders[def],usage,length,game,inning);if(!p){reason='pitching eligibility exhausted';score[def]=0;score[side]=Math.max(5,score[side]);done=true;break}
-    const b=order[idx[side]++%order.length];for(const runner of bases)if(runner?.id===b.id)runner.ghost=true;
+    const eligible=orders[def].filter(p=>canPitch(usage[p.id]||0,length,game,inning));
+    const preference=teams[def].pitchingOrder||[];
+    let p=(teams[def].id===controlTeam?eligible.find(q=>q.id===activePitchers[def]):null)||preference.map(id=>eligible.find(q=>q.id===id)).find(Boolean)||choosePitcher(orders[def],usage,length,game,inning);if(!p){reason='pitching eligibility exhausted';score[def]=0;score[side]=Math.max(5,score[side]);done=true;break}
+    const b=order[idx[side]++%order.length];let tactic=approach[b.id]||'balanced';
+    if(controlTeam&&(teams[side].id===controlTeam||teams[def].id===controlTeam)){
+      const defense=teams[def].id===controlTeam;
+      const choice=yield {game,length,inning,side,outs,score:[...score],away:away.id,home:home.id,batter:b.id,batterName:b.name,pitcher:p.id,pitcherName:p.name,defense,bases:bases.map(x=>x?{...x}:null),eligible:defense?eligible.map(q=>({id:q.id,name:q.name,used:usage[q.id]||0,remaining:length===7&&game===7?null:Math.max(0,limits[length]-(usage[q.id]||0))})):[],log:log.slice(-8)};
+      if(defense&&choice?.pitcher){const replacement=eligible.find(q=>q.id===choice.pitcher);if(!replacement)throw Error('Pitcher not eligible');p=replacement;}
+      if(!defense&&['balanced','patient','aggressive','contact'].includes(choice?.approach))tactic=choice.approach;
+    }
+    activePitchers[def]=p.id;
+    for(const runner of bases)if(runner?.id===b.id)runner.ghost=true;
     const ps=pit[p.id],bs=bat[b.id];if(!pitchers[def].has(p.id)){pitchers[def].add(p.id);ps.Apps=1;if(!started[def]){ps.Starts=1;started[def]=true}}
-    const ev=outcome(b,p,base,r,approach[b.id],field);pa++;bs.PA++;ps.BF++;if(ev==='BB'){bs.BB++;ps.BB++;allowed[def].BB++}else{bs.AB++;if(ev==='K'){bs.K++;ps.K++}else if(ev!=='OUT'){bs.H++;bs[ev]++;ps.H++;allowed[def].H++;if(ev==='HR')ps.HR++}}
+    const ev=outcome(b,p,base,r,tactic,field);pa++;bs.PA++;ps.BF++;if(ev==='BB'){bs.BB++;ps.BB++;allowed[def].BB++}else{bs.AB++;if(ev==='K'){bs.K++;ps.K++}else if(ev!=='OUT'){bs.H++;bs[ev]++;ps.H++;allowed[def].H++;if(ev==='HR')ps.HR++}}
     const step=advance(bases,ev,{id:b.id,pitcher:p.id},r,outs);bases=step.bases;
     let recorded=(ev==='OUT'||ev==='K')?1+step.extraOut:0;recorded=Math.min(3-outs,recorded);outs+=recorded;ps.Outs+=recorded;usage[p.id]=(usage[p.id]||0)+recorded*cost(inning);
     for(const runner of step.scored){score[side]++;if(bat[runner.id])bat[runner.id].R++;bs.RBI++;if(runner.pitcher&&pit[runner.pitcher]){pit[runner.pitcher].R++;pit[runner.pitcher].ER++}else ps.R++;
@@ -52,13 +62,15 @@ export function playGame(away,home,{r,base=BASE,length=3,game=1,usage={},approac
  const feats=[];for(let d=0;d<2;d++){if(reason!=='pitching eligibility exhausted'&&pitchers[d].size===1&&allowed[d].H===0){const id=[...pitchers[d]][0];if(pit[id].Outs>=9)feats.push({player:id,kind:allowed[d].BB===0?'PG':'NH'})}}
  return {away:away.id,home:home.id,score,innings:inning,reason,bat,pit,feats,log};
 }
-export function playSeries(away,home,{r,base=BASE,length=3,playoff=false,attendance=true,keepLog=false}={}){
+export function playGame(away,home,options={}){const gen=gameSteps(away,home,{...options,controlTeam:null});return gen.next().value;}
+export function* seriesSteps(away,home,{r,base=BASE,length=3,playoff=false,attendance=true,keepLog=false,controlTeam=null}={}){
  const available=t=>({...t,players:t.players.filter(p=>!attendance||r.next()<(p.attendance??.98)+(playoff?.015:0))});
  const a=available(away),b=available(home),usage={},games=[],wins=[0,0],needed=Math.floor(length/2)+1;
- for(let g=1;g<=length;g++){let result;if(a.players.length<3||b.players.length<3){const w=a.players.length<3&&b.players.length<3?(g===1?0:g===2?1:r.next()<.5?0:1):a.players.length<3?1:0;result={away:a.id,home:b.id,score:w===0?[5,0]:[0,5],reason:'forfeit',bat:{},pit:{},feats:[],innings:0,log:[]}}else result=playGame(g%2?a:b,g%2?b:a,{r,base,length,game:g,usage,keepLog});
+ for(let g=1;g<=length;g++){let result;if(a.players.length<3||b.players.length<3){const w=a.players.length<3&&b.players.length<3?(g===1?0:g===2?1:r.next()<.5?0:1):a.players.length<3?1:0;result={away:a.id,home:b.id,score:w===0?[5,0]:[0,5],reason:'forfeit',bat:{},pit:{},feats:[],innings:0,log:[]}}else result=yield* gameSteps(g%2?a:b,g%2?b:a,{r,base,length,game:g,usage,keepLog,controlTeam});
  games.push(result);const w=result.score[0]>result.score[1]?result.away:result.home;wins[w===a.id?0:1]++;if(playoff&&Math.max(...wins)>=needed)break}
  return {away:a.id,home:b.id,length,playoff,wins,games,usage,attendance:{[a.id]:a.players.map(p=>p.id),[b.id]:b.players.map(p=>p.id)}};
 }
+export function playSeries(away,home,options={}){return seriesSteps(away,home,{...options,controlTeam:null}).next().value;}
 export function standings(teams,series){const rows=Object.fromEntries(teams.map(t=>[t.id,{id:t.id,W:0,L:0,RF:0,RA:0}]));for(const s of series.filter(s=>!s.playoff))for(const g of s.games){const a=rows[g.away],b=rows[g.home];if(!a||!b)continue;a.RF+=g.score[0];a.RA+=g.score[1];b.RF+=g.score[1];b.RA+=g.score[0];if(g.score[0]>g.score[1]){a.W++;b.L++}else{b.W++;a.L++}}return Object.values(rows).sort((a,b)=>b.W/(b.W+b.L||1)-a.W/(a.W+a.L||1)||(b.RF-b.RA)-(a.RF-a.RA)||a.id.localeCompare(b.id))}
 export function totals(series,type){const out={};for(const s of series)for(const g of s.games)for(const [id,line] of Object.entries(g[type]||{})){const row=out[id]??={};for(const [k,v] of Object.entries(line))row[k]=(row[k]||0)+v}return out}
 // Draft assets are indexed by original round and franchise, not the receiving team.
