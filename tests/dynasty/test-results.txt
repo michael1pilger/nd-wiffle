@@ -1,128 +1,179 @@
 TAP version 13
-# Subtest: 2025 Storm has Pilger and Glavy before draft; Glavy not draftable and first-round slot consumed
-ok 1 - 2025 Storm has Pilger and Glavy before draft; Glavy not draftable and first-round slot consumed
+# Attendance quantiles min/p10/p25/median/p75/p90/max [
+#   0.21213469210345104,
+#   0.3797297191044018,
+#   0.5256091084148542,
+#   0.7210943362126059,
+#   0.8724303800535507,
+#   0.9494627577566332,
+#   0.9994382104088206
+# ]
+# Subtest: Borgie is included from prior-season registry without fake 2025 stat rows; optional supplements and D1 historical rosters
+ok 1 - Borgie is included from prior-season registry without fake 2025 stat rows; optional supplements and D1 historical rosters
   ---
-  duration_ms: 33.554159
+  duration_ms: 70.049807
+  type: 'test'
+  ...
+# Subtest: attendance distribution spans 20–100%, negative skew and positive talent correlation
+ok 2 - attendance distribution spans 20–100%, negative skew and positive talent correlation
+  ---
+  duration_ms: 544.791401
+  type: 'test'
+  ...
+# Subtest: random, chosen team, custom and existing historical player modes preserve unique players
+ok 3 - random, chosen team, custom and existing historical player modes preserve unique players
+  ---
+  duration_ms: 44.287883
+  type: 'test'
+  ...
+# Subtest: historical choices use debut and existing captain has managerial rights
+ok 4 - historical choices use debut and existing captain has managerial rights
+  ---
+  duration_ms: 9.724057
+  type: 'test'
+  ...
+# Subtest: non-captain live series pauses only on their batting or pitching PA and cannot replace pitcher
+ok 5 - non-captain live series pauses only on their batting or pitching PA and cannot replace pitcher
+  ---
+  duration_ms: 9.813873
+  type: 'test'
+  ...
+# Subtest: career leaders aggregate archive and current by ID, historical only before start, no current-season real stats
+ok 6 - career leaders aggregate archive and current by ID, historical only before start, no current-season real stats
+  ---
+  duration_ms: 9.762606
+  type: 'test'
+  ...
+# Subtest: player-controlled attendance survives offseason and career follows new draft destination
+ok 7 - player-controlled attendance survives offseason and career follows new draft destination
+  ---
+  duration_ms: 132.194973
+  type: 'test'
+  ...
+# Subtest: 2025 Storm has Pilger and Glavy before draft; Glavy not draftable and first-round slot consumed
+ok 8 - 2025 Storm has Pilger and Glavy before draft; Glavy not draftable and first-round slot consumed
+  ---
+  duration_ms: 30.86431
   type: 'test'
   ...
 # Subtest: manual draft consumes exactly the selected prospect and never duplicates a player
-ok 2 - manual draft consumes exactly the selected prospect and never duplicates a player
+ok 9 - manual draft consumes exactly the selected prospect and never duplicates a player
   ---
-  duration_ms: 18.71813
+  duration_ms: 15.869062
   type: 'test'
   ...
 # Subtest: tag removal restores the first round and makes Glavy draftable
-ok 3 - tag removal restores the first round and makes Glavy draftable
+ok 10 - tag removal restores the first round and makes Glavy draftable
   ---
-  duration_ms: 9.845951
+  duration_ms: 13.297632
   type: 'test'
   ...
 # Subtest: D1 protected roles are used for historical start when present
-ok 4 - D1 protected roles are used for historical start when present
+ok 11 - D1 protected roles are used for historical start when present
   ---
-  duration_ms: 11.149582
+  duration_ms: 16.922845
   type: 'test'
   ...
 # Subtest: user lineup is fixed and manual pitcher reenters or remains until limit
-ok 5 - user lineup is fixed and manual pitcher reenters or remains until limit
+ok 12 - user lineup is fixed and manual pitcher reenters or remains until limit
   ---
-  duration_ms: 3.585172
+  duration_ms: 6.701586
   type: 'test'
   ...
 # Subtest: live series commit once; usage, box score and standings are conserved
-ok 6 - live series commit once; usage, box score and standings are conserved
+ok 13 - live series commit once; usage, box score and standings are conserved
   ---
-  duration_ms: 5.954526
+  duration_ms: 5.095707
   type: 'test'
   ...
 # Subtest: quick and live same seed/default decisions reconcile (no manual pitcher control)
-ok 7 - quick and live same seed/default decisions reconcile (no manual pitcher control)
+ok 14 - quick and live same seed/default decisions reconcile (no manual pitcher control)
   ---
-  duration_ms: 3.203535
+  duration_ms: 3.905046
   type: 'test'
   ...
 # Subtest: sort numeric percentages and rates with nulls last in either direction
-ok 8 - sort numeric percentages and rates with nulls last in either direction
+ok 15 - sort numeric percentages and rates with nulls last in either direction
   ---
-  duration_ms: 0.598976
+  duration_ms: 0.661761
   type: 'test'
   ...
 # Subtest: official HOF injection skipped for Dynasty paths but not real site
-ok 9 - official HOF injection skipped for Dynasty paths but not real site
+ok 16 - official HOF injection skipped for Dynasty paths but not real site
   ---
-  duration_ms: 28.805898
+  duration_ms: 26.687363
   type: 'test'
   ...
 # Subtest: season expansion and exact inaugural list
-ok 10 - season expansion and exact inaugural list
+ok 17 - season expansion and exact inaugural list
   ---
-  duration_ms: 1.453759
+  duration_ms: 1.814995
   type: 'test'
   ...
 # Subtest: half-out units, legal thresholds, unlimited Game 7
-ok 11 - half-out units, legal thresholds, unlimited Game 7
+ok 18 - half-out units, legal thresholds, unlimited Game 7
   ---
-  duration_ms: 0.170347
+  duration_ms: 0.220844
   type: 'test'
   ...
 # Subtest: base advancement and loaded walk
-ok 12 - base advancement and loaded walk
+ok 19 - base advancement and loaded walk
   ---
-  duration_ms: 1.006963
+  duration_ms: 0.362218
   type: 'test'
   ...
 # Subtest: double play can exceed limit by one out
-ok 13 - double play can exceed limit by one out
+ok 20 - double play can exceed limit by one out
   ---
-  duration_ms: 0.136937
+  duration_ms: 0.144468
   type: 'test'
   ...
 # Subtest: regular always three games, playoff stops at clinch
-ok 14 - regular always three games, playoff stops at clinch
+ok 21 - regular always three games, playoff stops at clinch
   ---
-  duration_ms: 80.025033
+  duration_ms: 101.463138
   type: 'test'
   ...
 # Subtest: forfeit scores, mutual forfeit
-ok 15 - forfeit scores, mutual forfeit
+ok 22 - forfeit scores, mutual forfeit
   ---
-  duration_ms: 0.443621
+  duration_ms: 0.511204
   type: 'test'
   ...
 # Subtest: deterministic seeded output and aggregate accounting
-ok 16 - deterministic seeded output and aggregate accounting
+ok 23 - deterministic seeded output and aggregate accounting
   ---
-  duration_ms: 2.126136
+  duration_ms: 2.341171
   type: 'test'
   ...
 # Subtest: draft order based on round and eliminator finish; traded picks shift
-ok 17 - draft order based on round and eliminator finish; traded picks shift
+ok 24 - draft order based on round and eliminator finish; traded picks shift
   ---
-  duration_ms: 0.776385
+  duration_ms: 2.621355
   type: 'test'
   ...
 # Subtest: balanced reconstructed schedules and historical schedule
-ok 18 - balanced reconstructed schedules and historical schedule
+ok 25 - balanced reconstructed schedules and historical schedule
   ---
-  duration_ms: 2.588705
+  duration_ms: 4.258119
   type: 'test'
   ...
 # Subtest: full 2021 season from source-shaped fixture; exact roster conservation
-ok 19 - full 2021 season from source-shaped fixture; exact roster conservation
+ok 26 - full 2021 season from source-shaped fixture; exact roster conservation
   ---
-  duration_ms: 23.889517
+  duration_ms: 47.229623
   type: 'test'
   ...
 # Subtest: conditional PA distribution smoke calibration
-ok 20 - conditional PA distribution smoke calibration
+ok 27 - conditional PA distribution smoke calibration
   ---
-  duration_ms: 37.565911
+  duration_ms: 53.289768
   type: 'test'
   ...
 # Subtest: draft format reverses even rounds only in 2021; later drafts stay linear
-ok 21 - draft format reverses even rounds only in 2021; later drafts stay linear
+ok 28 - draft format reverses even rounds only in 2021; later drafts stay linear
   ---
-  duration_ms: 0.501008
+  duration_ms: 0.883566
   type: 'test'
   ...
 # Starting OVR distribution (min/p10/p25/median/p75/p90/max): [
@@ -130,110 +181,140 @@ ok 21 - draft format reverses even rounds only in 2021; later drafts stay linear
 #   41, 55, 87
 # ]
 # Subtest: smooth rating spread: 2,000 generated prospects no 0–10 collapse, peak anchors unchanged
-ok 22 - smooth rating spread: 2,000 generated prospects no 0–10 collapse, peak anchors unchanged
+ok 29 - smooth rating spread: 2,000 generated prospects no 0–10 collapse, peak anchors unchanged
   ---
-  duration_ms: 133.821057
+  duration_ms: 122.651731
   type: 'test'
   ...
 # Subtest: trade current players 1-for-1; reject captain, unequal count, and unfair offers
-ok 23 - trade current players 1-for-1; reject captain, unequal count, and unfair offers
+ok 30 - trade current players 1-for-1; reject captain, unequal count, and unfair offers
   ---
-  duration_ms: 25.435259
+  duration_ms: 29.571045
   type: 'test'
   ...
 # Subtest: future pick exchange follows origin and shifts after franchise tag; captain horizon enforced
-ok 24 - future pick exchange follows origin and shifts after franchise tag; captain horizon enforced
+ok 31 - future pick exchange follows origin and shifts after franchise tag; captain horizon enforced
   ---
-  duration_ms: 120.945262
+  duration_ms: 134.02084
   type: 'test'
   ...
 # Subtest: current draft pick exchange and roster conservation; slot identity is stable
-ok 25 - current draft pick exchange and roster conservation; slot identity is stable
+ok 32 - current draft pick exchange and roster conservation; slot identity is stable
   ---
-  duration_ms: 22.424265
+  duration_ms: 14.270408
   type: 'test'
   ...
 # Subtest: multi-season lifecycle 2027–2031: target 120, no resurrected graduates, archive and captain continuity
-ok 26 - multi-season lifecycle 2027–2031: target 120, no resurrected graduates, archive and captain continuity
+ok 33 - multi-season lifecycle 2027–2031: target 120, no resurrected graduates, archive and captain continuity
   ---
-  duration_ms: 871.094219
+  duration_ms: 974.1563
   type: 'test'
   ...
 # Subtest: scorebug uses real occupied bases, escaped names, inning, outs and score
-ok 27 - scorebug uses real occupied bases, escaped names, inning, outs and score
+ok 34 - scorebug uses real occupied bases, escaped names, inning, outs and score
   ---
-  duration_ms: 0.640008
+  duration_ms: 0.947593
   type: 'test'
   ...
 # Subtest: historical expansion from inaugural universe: founders join original franchises, debut-year recruits drafted once
-ok 28 - historical expansion from inaugural universe: founders join original franchises, debut-year recruits drafted once
+ok 35 - historical expansion from inaugural universe: founders join original franchises, debut-year recruits drafted once
   ---
-  duration_ms: 70.545366
+  duration_ms: 171.260672
   type: 'test'
   ...
 # Subtest: fairness rejection does not mutate universe
-ok 29 - fairness rejection does not mutate universe
+ok 36 - fairness rejection does not mutate universe
   ---
-  duration_ms: 12.94584
+  duration_ms: 10.852957
+  type: 'test'
+  ...
+# Subtest: supplied historical rosters have exact player counts and team assignments; historical start redrafts unprotected players
+ok 37 - supplied historical rosters have exact player counts and team assignments; historical start redrafts unprotected players
+  ---
+  duration_ms: 117.761398
+  type: 'test'
+  ...
+# Subtest: series earns XP exactly once; all roster members earn similar baseline; AI spends its points
+ok 38 - series earns XP exactly once; all roster members earn similar baseline; AI spends its points
+  ---
+  duration_ms: 75.954006
+  type: 'test'
+  ...
+# Subtest: player skills consume points, affect ability, and carry independently into next season
+ok 39 - player skills consume points, affect ability, and carry independently into next season
+  ---
+  duration_ms: 30.945725
+  type: 'test'
+  ...
+# Subtest: manager progression is independent and scouting gets narrower
+ok 40 - manager progression is independent and scouting gets narrower
+  ---
+  duration_ms: 17.115837
+  type: 'test'
+  ...
+# Subtest: availability decisions have durable consequences, no repeat in same series
+ok 41 - availability decisions have durable consequences, no repeat in same series
+  ---
+  duration_ms: 30.079254
   type: 'test'
   ...
 # Generated sample: { below: 0.01895, above: 0.02035, twoWay: 0.39775 }
-# 2025 aggregate stress calibration {"target":{"BA":0.2581175503493629,"OBP":0.43452380952380953,"BB":0.23778195488721804,"K":0.30106516290726815,"HR":0.05043859649122807,"SLG":0.4989724619810933,"runs":0,"mercy":0,"extra":0},"before":{"BA":0.1789156626506024,"OBP":0.352985853982721,"BB":0.21200037975885314,"K":0.4484002658311972,"HR":0.039115161872211146,"SLG":0.35566265060240965,"runs":3.498611111111111,"mercy":0.019444444444444445,"extra":0.2569444444444444},"after":{"BA":0.26169503630520174,"OBP":0.43812845366428116,"BB":0.23897092127910136,"K":0.2974001268230818,"HR":0.0469698342241145,"SLG":0.490715391024878,"runs":5.697222222222222,"mercy":0.04027777777777778,"extra":0.13194444444444445},"pa":22078,"lossBefore":0.0315438437320872,"lossAfter":0.0005846810561058072}
-# Actual 2025 one-season source calibration {"target":{"BA":0.2581175503493629,"OBP":0.43452380952380953,"BB":0.23778195488721804,"K":0.30106516290726815,"HR":0.05043859649122807,"SLG":0.4989724619810933,"runs":0,"mercy":0,"extra":0},"before":{"BA":0.2302192564346997,"OBP":0.3931708233525903,"BB":0.21168568878869007,"K":0.3268517213846226,"HR":0.04786059837490019,"SLG":0.45144184938036225,"runs":4.588888888888889,"mercy":0.019444444444444445,"extra":0.18194444444444444},"after":{"BA":0.2534875402408489,"OBP":0.43533549783549785,"BB":0.2435966810966811,"K":0.29743867243867245,"HR":0.04919733044733045,"SLG":0.487599856921426,"runs":5.5777777777777775,"mercy":0.034722222222222224,"extra":0.14722222222222223},"pa":22176,"lossBefore":0.002510289536775017,"lossAfter":0.00020109981708741904,"referenceCount":51,"arms":[["zyns",3],["storm",5],["midnight",8],["silverbacks",3],["stiff-wifflers",5],["underdawgs",4],["ball-busters",6],["goofy-goobers",8],["twin-titans",3],["dirty-dawgs",3]]}
+# 2025 aggregate stress calibration {"target":{"BA":0.2581175503493629,"OBP":0.43452380952380953,"BB":0.23778195488721804,"K":0.30106516290726815,"HR":0.05043859649122807,"SLG":0.4989724619810933,"runs":0,"mercy":0,"extra":0},"before":{"BA":0.2395522882310087,"OBP":0.4419169825993973,"BB":0.2661125692621756,"K":0.37343248760571596,"HR":0.05579858073296393,"SLG":0.5022186899794688,"runs":6.305439330543933,"mercy":0.2496513249651325,"extra":0.17154811715481172},"after":{"BA":0.2658673269907468,"OBP":0.44790747819268845,"BB":0.24796628442614918,"K":0.29354111535822797,"HR":0.05086739194354602,"SLG":0.5119900951387983,"runs":6.0906555090655505,"mercy":0.22733612273361228,"extra":0.16875871687587168},"pa":20406,"lossBefore":0.021307533267493465,"lossAfter":0.00027975810017860414}
+# Actual 2025 one-season source calibration {"target":{"BA":0.2581175503493629,"OBP":0.43452380952380953,"BB":0.23778195488721804,"K":0.30106516290726815,"HR":0.05043859649122807,"SLG":0.4989724619810933,"runs":0,"mercy":0,"extra":0},"before":{"BA":0.24936841456651673,"OBP":0.4330789277736411,"BB":0.24474125093075205,"K":0.3080789277736411,"HR":0.049004095309009676,"SLG":0.48290097972764806,"runs":5.6,"mercy":0.11388888888888889,"extra":0.17222222222222222},"after":{"BA":0.26351563975077097,"OBP":0.44281497000285686,"BB":0.2434530044757642,"K":0.29992381677935437,"HR":0.05228073516807923,"SLG":0.5128076027440368,"runs":5.7972222222222225,"mercy":0.12638888888888888,"extra":0.12083333333333333},"pa":21002,"lossBefore":0.0002891079359754077,"lossAfter":0.00019839944432592182,"referenceCount":51,"arms":[["zyns",3],["storm",7],["midnight",5],["silverbacks",5],["stiff-wifflers",6],["underdawgs",5],["ball-busters",2],["goofy-goobers",7],["twin-titans",4],["dirty-dawgs",4]]}
 # Subtest: historical targets use classified PA, not missing outcomes
-ok 30 - historical targets use classified PA, not missing outcomes
+ok 42 - historical targets use classified PA, not missing outcomes
   ---
-  duration_ms: 0.943447
+  duration_ms: 0.629412
   type: 'test'
   ...
 # Subtest: rating axes are bounded, ordered, and invertible at historical extremes
-ok 31 - rating axes are bounded, ordered, and invertible at historical extremes
+ok 43 - rating axes are bounded, ordered, and invertible at historical extremes
   ---
-  duration_ms: 0.523622
+  duration_ms: 0.292423
   type: 'test'
   ...
 # Subtest: historical player ratings, role and uncertain potential are deterministic
-ok 32 - historical player ratings, role and uncertain potential are deterministic
+ok 44 - historical player ratings, role and uncertain potential are deterministic
   ---
-  duration_ms: 1.932954
+  duration_ms: 1.764659
   type: 'test'
   ...
 # Subtest: generated prospect peak tails and two-way mix over 20,000 players
-ok 33 - generated prospect peak tails and two-way mix over 20,000 players
+ok 45 - generated prospect peak tails and two-way mix over 20,000 players
   ---
-  duration_ms: 407.963782
+  duration_ms: 400.369721
   type: 'test'
   ...
 # Subtest: AI selects pitcher to address roster need when prospects otherwise comparable
-ok 34 - AI selects pitcher to address roster need when prospects otherwise comparable
+ok 46 - AI selects pitcher to address roster need when prospects otherwise comparable
   ---
-  duration_ms: 0.550212
+  duration_ms: 0.554819
   type: 'test'
   ...
 # Subtest: held-out calibration on mixed roster stress fixture with real 2025 league targets; isolated RNG
-ok 35 - held-out calibration on mixed roster stress fixture with real 2025 league targets; isolated RNG
+ok 47 - held-out calibration on mixed roster stress fixture with real 2025 league targets; isolated RNG
   ---
-  duration_ms: 631.323966
+  duration_ms: 608.551731
   type: 'test'
   ...
 # Subtest: real 2025 roster and season rows: complete redraft, calibration, season, playoffs
-ok 36 - real 2025 roster and season rows: complete redraft, calibration, season, playoffs
+ok 48 - real 2025 roster and season rows: complete redraft, calibration, season, playoffs
   ---
-  duration_ms: 343.666257
+  duration_ms: 388.224456
   type: 'test'
   ...
 # Subtest: dashboard module: initialization, calibration, attributes, prospect preview, season, playoffs
-ok 37 - dashboard module: initialization, calibration, attributes, prospect preview, season, playoffs
+ok 49 - dashboard module: initialization, calibration, attributes, prospect preview, season, playoffs
   ---
-  duration_ms: 1235.243433
+  duration_ms: 1545.924735
   type: 'test'
   ...
-1..37
-# tests 37
+1..49
+# tests 49
 # suites 0
-# pass 37
+# pass 49
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1654.112796
+# duration_ms 2601.985291

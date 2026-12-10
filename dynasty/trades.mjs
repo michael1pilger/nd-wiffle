@@ -1,5 +1,5 @@
-import {openSlots,ownerOf,pickKey} from './picks.mjs?v=0.4.0';
-import {standings} from './engine.mjs?v=0.4.0';
+import {openSlots,ownerOf,pickKey} from './picks.mjs?v=0.6.0';
+import {standings} from './engine.mjs?v=0.6.0';
 export function tradeOpen(u){return !u.champion&&!u.results.some(s=>s.playoff)&&(!u.draftState.complete||u.results.filter(s=>!s.playoff).length<u.schedule.pairs.length);}
 const findTeam=(u,id)=>u.teams.find(t=>t.id===id);
 export function tradeYears(u,a,b){const team=findTeam(u,b),cap=team?.players.find(p=>p.id===team.captain);return Array.from({length:Math.max(1,cap?.remaining||1)},(_,i)=>u.year+i);}
@@ -12,6 +12,6 @@ export function evaluateTrade(u,a,b,year,sendKeys,receiveKeys,{coachTeam=a}={}){
  if(!sendKeys.length||sendKeys.length!==receiveKeys.length||new Set(sendKeys).size!==sendKeys.length||new Set(receiveKeys).size!==receiveKeys.length)throw Error('Trade equal numbers of assets in the same year; no duplicates.');
  const lookup=(id,keys)=>{const list=assetsFor(u,id,year);return keys.map(k=>{const asset=list.find(x=>x.key===k);if(!asset)throw Error('Asset is no longer available: '+k);return asset;});};const send=lookup(a,sendKeys),receive=lookup(b,receiveKeys);const count=x=>x.filter(x=>x.type==='player').length;const ap=count(send),bp=count(receive);if(findTeam(u,a).players.length-ap+bp<3||findTeam(u,b).players.length-bp+ap<3){if(u.draftState.complete)throw Error('Trade would leave fewer than three players.');}
  // Same-year asset balance, including player-for-pick during the draft. No future-year player assets.
- const incoming=send.reduce((n,x)=>n+x.value,0),outgoing=receive.reduce((n,x)=>n+x.value,0);return {send,receive,incoming,outgoing,accepted:incoming>=outgoing*.96,reason:incoming>=outgoing*.96?'Accepted by the opposing captain.':'Declined: opposing captain values the outgoing package more highly.'};
+ const incoming=send.reduce((n,x)=>n+x.value,0),outgoing=receive.reduce((n,x)=>n+x.value,0);const skill=u.managers?.[(coachTeam===a?'coach:'+a:'captain:'+findTeam(u,a).captain)]?.skills?.negotiation??50;const threshold=.96-(skill-50)*.0005;return {send,receive,incoming,outgoing,accepted:incoming>=outgoing*threshold,reason:incoming>=outgoing*threshold?'Accepted by the opposing captain.':'Declined: opposing captain values the outgoing package more highly.'};
 }
 export function executeTrade(u,a,b,year,sendKeys,receiveKeys,opts){const q=evaluateTrade(u,a,b,year,sendKeys,receiveKeys,opts);if(!q.accepted)return q;const ta=findTeam(u,a),tb=findTeam(u,b);const sendPlayers=q.send.filter(x=>x.type==='player').map(x=>ta.players.find(p=>p.id===x.id)),recvPlayers=q.receive.filter(x=>x.type==='player').map(x=>tb.players.find(p=>p.id===x.id));ta.players=ta.players.filter(p=>!sendPlayers.includes(p)).concat(recvPlayers);tb.players=tb.players.filter(p=>!recvPlayers.includes(p)).concat(sendPlayers);u.pickOwners??={};for(const x of q.send.filter(x=>x.type==='pick'))u.pickOwners[x.key]=b;for(const x of q.receive.filter(x=>x.type==='pick'))u.pickOwners[x.key]=a;u.trades??=[];u.trades.push({year:u.year,assetYear:year,a,b,send:q.send.map(x=>x.label),receive:q.receive.map(x=>x.label)});return q;}

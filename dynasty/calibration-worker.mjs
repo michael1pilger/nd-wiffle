@@ -1,2 +1,2 @@
-import {calibrateUniverse} from './calibration.mjs?v=0.4.0';
+import {calibrateUniverse} from './calibration.mjs?v=0.6.0';
 self.onmessage=e=>{try{self.postMessage({ok:true,result:calibrateUniverse(e.data)})}catch(err){self.postMessage({ok:false,error:String(err?.message||err)})}};

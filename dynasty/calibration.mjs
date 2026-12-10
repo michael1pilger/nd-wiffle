@@ -1,5 +1,5 @@
 // Train on separate fixed random streams; never mutate a player's universe or its RNG.
-import {rng,playSeries,clamp,BASE} from './engine.mjs?v=0.4.0';
+import {rng,playSeries,clamp,BASE} from './engine.mjs?v=0.6.0';
 const keys=['walk','k','hit','hr','double','triple'];
 const logit=p=>Math.log(clamp(p,.003,.997)/(1-clamp(p,.003,.997)));
 const logistic=x=>1/(1+Math.exp(-x));
