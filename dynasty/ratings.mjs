@@ -1,5 +1,5 @@
 // v0.2: league-relative talent model. Offsets are on the PA log-odds scale.
-import {clamp,battingValue,pitchingValue,overall,BASE} from './engine.mjs?v=0.7.0';
+import {clamp,battingValue,pitchingValue,overall,BASE} from './engine.mjs?v=0.8.0';
 const keys=['walk','k','hit','hr'];
 const n=v=>Number(v)||0;
 const sum=(rs,k)=>rs.reduce((s,r)=>s+n(r[k]),0);
@@ -39,7 +39,7 @@ function currentFromPeak(peak,r,age){const p=cloneProfile(peak),gap=Math.max(0,3
 function personality(r){const types=['Competitive','Steady','Social','Laid-back','Ambitious'];return {personality:types[Math.floor(r.next()*types.length)],field:Math.round(35+r.next()*30),attendanceDraw:normal(r),clutch:Math.round(clamp(50+normal(r)*12,10,90)),consistency:Math.round(clamp(50+normal(r)*12,10,90)),confidence:50,morale:50};}
 export function attendanceRating(ovr,z){const u=clamp(1/(1+Math.exp(-1.702*z)),.00001,.99999);return clamp(.20+.80*Math.pow(u,.25+.85*(1-clamp(ovr,0,100)/100)**2),.20,1);}
 function finish(p,peak,model,r,age){const current=currentFromPeak(peak,r,age),truePeak=ratings(peak,model).overall,now=ratings(current,model),error=normal(r)*5,estimate=clamp(truePeak+error,now.overall,100);const traits=personality(r);return {...p,...current,...traits,attendance:attendanceRating(now.overall,traits.attendanceDraw),ratings:now,peak,peakRating:truePeak,potential:{estimate:Math.round(estimate),low:Math.max(now.overall,Math.round(estimate-9)),high:Math.min(100,Math.round(estimate+9))}};}
-export function historicalPlayer(meta,model,r,year,first){const raw=model.profiles.get(meta.id)||{bat:{walk:0,k:0,hit:0,hr:0},pit:emergencyPitch,twoWay:false},peak=cloneProfile(raw);for(const k of keys){peak.bat[k]+=normal(r)*.10;if(peak.twoWay)peak.pit[k]+=normal(r)*.10;}return finish({...meta,debut:first,remaining:Math.max(1,Math.min(7,(meta.classYear||year+4)-year))},peak,model,r,year-first);}
+export function historicalPlayer(meta,model,r,year,first){const raw=model.profiles.get(meta.id)||{bat:{walk:0,k:0,hit:0,hr:0},pit:emergencyPitch,twoWay:false},peak=cloneProfile(raw);for(const k of keys){peak.bat[k]+=normal(r)*.10;if(peak.twoWay)peak.pit[k]+=normal(r)*.10;}return finish({...meta,debut:first,remaining:meta.remaining??Math.max(1,Math.min(7,(meta.classYear||year+4)-year))},peak,model,r,year-first);}
 const studentTypes=[['Freshman',4,.80],['Sophomore transfer',3,.05],['Junior transfer',2,.05],['Senior transfer',1,.02],['5-year student',5,.04],["Master's student",6,.03],['Law student',7,.01]];
 export function generateProspect(model,r,year,id){const twoWay=r.next()<.4,matching=model.reference.filter(p=>p.twoWay===twoWay),pool=matching.length?matching:model.reference,peak=cloneProfile(pool[Math.floor(r.next()*pool.length)]);peak.twoWay=twoWay;if(!twoWay)peak.pit={...emergencyPitch};else if(!matching.length)peak.pit={walk:0,k:0,hit:0,hr:0};for(const k of keys){peak.bat[k]+=normal(r)*.12;if(twoWay)peak.pit[k]+=normal(r)*.12;}
  // Draw peak combined value at a uniform population percentile, then move correlated skills along a common ability axis.

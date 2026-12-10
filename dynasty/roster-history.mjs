@@ -1,3 +1,4 @@
+import {allowedHistorical,excludedPlayers} from './eligibility.mjs?v=0.8.0';
 // Commissioner-provided roster lists, not simulated team assignments.
 // Canonical IDs retain registry identities (Pat Fitz / Will Stevens etc.).
 const lists={
@@ -25,7 +26,7 @@ const lists={
  'zyns':'luke_wronski andrew_shin xavier_hirsch danny_donegan brendan_pruitt patrick_sullivan nick_seifried zach_petko',
  'goofy-goobers':'tommy_gasper guy_maiorano jacob_olejnik nik_husarik nick_hulgrave michael_nobrega ian_nordland domingo_huerta patrick_thompson'
 }};
-export const suppliedRosters=Object.fromEntries(Object.entries(lists).map(([y,teams])=>[y,Object.entries(teams).flatMap(([Team_ID,ids])=>ids.split(' ').map(Player_ID=>({Player_ID,Team_ID,Season:String(y),Source:'Commissioner supplied roster'})))]));
+export const suppliedRosters=Object.fromEntries(Object.entries(lists).map(([y,teams])=>[y,Object.entries(teams).flatMap(([Team_ID,ids])=>ids.split(' ').filter(Player_ID=>allowedHistorical(Player_ID,+y)).map(Player_ID=>({Player_ID,Team_ID,Season:String(y),Source:'Commissioner supplied roster'})))]));
 export function installRosterLists(src){const registry=new Map(src.staticData.players.map(p=>[p.Player_ID,p]));const missing=[...new Set(Object.values(suppliedRosters).flat().map(x=>x.Player_ID))].filter(id=>!registry.has(id));if(missing.length){src.warnings.push('Commissioner roster lists not activated: registry missing '+missing.join(', '));return src;}src.rosterLists=Object.fromEntries(Object.entries(suppliedRosters).map(([y,rs])=>[y,rs.map(x=>({...x,Name:registry.get(x.Player_ID).Name,Class_Year:registry.get(x.Player_ID).Class_Year}))]));src.warnings.push('Commissioner roster lists active for 2024 and 2025. Stats remain unchanged; 2025 Borgie is an optional supplemental player, not in the supplied 2025 list.');return src;}
 export function replaceRosters(src,rows){return [...rows.filter(x=>!src.rosterLists?.[+x.Season]),...Object.values(src.rosterLists||{}).flat()];}
-export function eligibleEvidence(src,rows){return rows.filter(x=>!src.rosterLists?.[+x.Season]||src.rosterLists[+x.Season].some(q=>q.Player_ID===x.Player_ID));}
+export function eligibleEvidence(src,rows){return rows.filter(x=>allowedHistorical(x.Player_ID,+x.Season)&&(!src.rosterLists?.[+x.Season]||src.rosterLists[+x.Season].some(q=>q.Player_ID===x.Player_ID)));}
