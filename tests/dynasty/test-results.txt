@@ -2,75 +2,132 @@ TAP version 13
 # Subtest: season expansion and exact inaugural list
 ok 1 - season expansion and exact inaugural list
   ---
-  duration_ms: 1.826232
+  duration_ms: 1.440036
   type: 'test'
   ...
 # Subtest: half-out units, legal thresholds, unlimited Game 7
 ok 2 - half-out units, legal thresholds, unlimited Game 7
   ---
-  duration_ms: 0.287863
+  duration_ms: 0.220664
   type: 'test'
   ...
 # Subtest: base advancement and loaded walk
 ok 3 - base advancement and loaded walk
   ---
-  duration_ms: 0.358957
+  duration_ms: 0.251529
   type: 'test'
   ...
 # Subtest: double play can exceed limit by one out
 ok 4 - double play can exceed limit by one out
   ---
-  duration_ms: 0.194786
+  duration_ms: 0.116231
   type: 'test'
   ...
 # Subtest: regular always three games, playoff stops at clinch
 ok 5 - regular always three games, playoff stops at clinch
   ---
-  duration_ms: 57.397029
+  duration_ms: 51.380424
   type: 'test'
   ...
 # Subtest: forfeit scores, mutual forfeit
 ok 6 - forfeit scores, mutual forfeit
   ---
-  duration_ms: 0.526133
+  duration_ms: 0.439686
   type: 'test'
   ...
 # Subtest: deterministic seeded output and aggregate accounting
 ok 7 - deterministic seeded output and aggregate accounting
   ---
-  duration_ms: 1.23278
+  duration_ms: 1.19099
   type: 'test'
   ...
 # Subtest: draft order based on round and eliminator finish; traded picks shift
 ok 8 - draft order based on round and eliminator finish; traded picks shift
   ---
-  duration_ms: 0.75629
+  duration_ms: 0.597277
   type: 'test'
   ...
 # Subtest: balanced reconstructed schedules and historical schedule
 ok 9 - balanced reconstructed schedules and historical schedule
   ---
-  duration_ms: 2.222564
+  duration_ms: 1.551018
   type: 'test'
   ...
 # Subtest: full 2021 season from source-shaped fixture; exact roster conservation
 ok 10 - full 2021 season from source-shaped fixture; exact roster conservation
   ---
-  duration_ms: 9.267652
+  duration_ms: 14.314256
   type: 'test'
   ...
 # Subtest: conditional PA distribution smoke calibration
 ok 11 - conditional PA distribution smoke calibration
   ---
-  duration_ms: 38.570098
+  duration_ms: 31.298445
   type: 'test'
   ...
-1..11
-# tests 11
+# Subtest: draft format reverses even rounds only in 2021; later drafts stay linear
+ok 12 - draft format reverses even rounds only in 2021; later drafts stay linear
+  ---
+  duration_ms: 0.503049
+  type: 'test'
+  ...
+# Generated sample: { below: 0.01895, above: 0.02035, twoWay: 0.39775 }
+# 2025 aggregate stress calibration {"target":{"BA":0.2581175503493629,"OBP":0.43452380952380953,"BB":0.23778195488721804,"K":0.30106516290726815,"HR":0.05043859649122807,"SLG":0.4989724619810933,"runs":0,"mercy":0,"extra":0},"before":{"BA":0.1789156626506024,"OBP":0.352985853982721,"BB":0.21200037975885314,"K":0.4484002658311972,"HR":0.039115161872211146,"SLG":0.35566265060240965,"runs":3.498611111111111,"mercy":0.019444444444444445,"extra":0.2569444444444444},"after":{"BA":0.26169503630520174,"OBP":0.43812845366428116,"BB":0.23897092127910136,"K":0.2974001268230818,"HR":0.0469698342241145,"SLG":0.490715391024878,"runs":5.697222222222222,"mercy":0.04027777777777778,"extra":0.13194444444444445},"pa":22078,"lossBefore":0.0315438437320872,"lossAfter":0.0005846810561058072}
+# Actual 2025 one-season source calibration {"target":{"BA":0.2581175503493629,"OBP":0.43452380952380953,"BB":0.23778195488721804,"K":0.30106516290726815,"HR":0.05043859649122807,"SLG":0.4989724619810933,"runs":0,"mercy":0,"extra":0},"before":{"BA":0.2239704392395256,"OBP":0.39739911144020734,"BB":0.22348204368752314,"K":0.32987782302850793,"HR":0.046464272491669754,"SLG":0.43840514929376007,"runs":4.543055555555555,"mercy":0.016666666666666666,"extra":0.19583333333333333},"after":{"BA":0.2556701030927835,"OBP":0.43470090823676794,"BB":0.24052615095521454,"K":0.301999910518545,"HR":0.04975168896246253,"SLG":0.49284241531664214,"runs":5.559722222222222,"mercy":0.019444444444444445,"extra":0.16527777777777777},"pa":22351,"lossBefore":0.002622068596848343,"lossAfter":0.00003105820653317971,"referenceCount":51,"arms":[["zyns",5],["storm",8],["midnight",5],["silverbacks",4],["stiff-wifflers",3],["underdawgs",4],["ball-busters",6],["goofy-goobers",3],["twin-titans",6],["dirty-dawgs",4]]}
+# Subtest: historical targets use classified PA, not missing outcomes
+ok 13 - historical targets use classified PA, not missing outcomes
+  ---
+  duration_ms: 0.644897
+  type: 'test'
+  ...
+# Subtest: rating axes are bounded, ordered, and invertible at historical extremes
+ok 14 - rating axes are bounded, ordered, and invertible at historical extremes
+  ---
+  duration_ms: 0.291738
+  type: 'test'
+  ...
+# Subtest: historical player ratings, role and uncertain potential are deterministic
+ok 15 - historical player ratings, role and uncertain potential are deterministic
+  ---
+  duration_ms: 1.796614
+  type: 'test'
+  ...
+# Subtest: generated prospect peak tails and two-way mix over 20,000 players
+ok 16 - generated prospect peak tails and two-way mix over 20,000 players
+  ---
+  duration_ms: 249.044836
+  type: 'test'
+  ...
+# Subtest: AI selects pitcher to address roster need when prospects otherwise comparable
+ok 17 - AI selects pitcher to address roster need when prospects otherwise comparable
+  ---
+  duration_ms: 0.458423
+  type: 'test'
+  ...
+# Subtest: held-out calibration on mixed roster stress fixture with real 2025 league targets; isolated RNG
+ok 18 - held-out calibration on mixed roster stress fixture with real 2025 league targets; isolated RNG
+  ---
+  duration_ms: 377.402519
+  type: 'test'
+  ...
+# Subtest: real 2025 roster and season rows: complete redraft, calibration, season, playoffs
+ok 19 - real 2025 roster and season rows: complete redraft, calibration, season, playoffs
+  ---
+  duration_ms: 308.943803
+  type: 'test'
+  ...
+# Subtest: dashboard module: initialization, calibration, attributes, prospect preview, season, playoffs
+ok 20 - dashboard module: initialization, calibration, attributes, prospect preview, season, playoffs
+  ---
+  duration_ms: 599.381456
+  type: 'test'
+  ...
+1..20
+# tests 20
 # suites 0
-# pass 11
+# pass 20
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 179.472252
+# duration_ms 1017.096906

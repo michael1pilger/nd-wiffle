@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+// Extracted from the repository's assets/data.js 2025 regular-season rows. IDs retained for captain matching; names generated from IDs for testing. Not a production data source.
+const teams=['Ball Busters','Dirty Dawgs','Goobers','Midnight','Silverbacks','Stiffies','Storm','Twin Titans','Underdawgs','Zyns'];
+const raw=fs.readFileSync(new URL('./2025-player-lines.txt',import.meta.url),'utf8').trim().split('\n');
+export const data2025={players:[],rosters:[],battingSeasons:[],pitchingSeasons:[]};for(const l of raw){const [Player_ID,c,t,...s]=l.split(/\s+/),v=s.map(Number),Name=Player_ID.split('_').map(x=>x[0].toUpperCase()+x.slice(1)).join(' '),Class_Year=c,Team=teams[+t],Season='2025';if(v.length!==13)throw Error('Incorrect fixture columns '+Player_ID);const meta={Player_ID,Name,Class_Year,Season,Team};data2025.players.push(meta);data2025.rosters.push(meta);data2025.battingSeasons.push({...meta,...Object.fromEntries(['PAs','ABs','Hits','Singles','Doubles','Triples','HRs','BB','Ks'].map((k,i)=>[k,v[i]]))});if(v[9])data2025.pitchingSeasons.push({...meta,BF:v[9],Walks:v[10],Hits:v[11],Ks:v[12]});}

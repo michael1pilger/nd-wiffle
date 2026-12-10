@@ -1,41 +1,74 @@
-ND WIFFLE DYNASTY — 0.1 ENGINE LAB (Phase 1 prototype)
+ND WIFFLE DYNASTY — v0.2.0 ENGINE LAB
+Phase 2: ratings, calibration, scouting and roster-aware drafting
 
-INSTALLATION
-Merge the dynasty/ and tests/dynasty/ folders into the website repository root.
-Do not overwrite the existing website with this ZIP. No existing site files are
-replaced and no SQL or D1 migrations are necessary. Deploy normally and visit
-/dynasty/ directly. The main navigation is deliberately unchanged until launch.
+INSTALL
+Merge dynasty/, tests/dynasty/, and README_DYNASTY.txt into the repository root.
+Only Dynasty files and tests are updated. No database migration, no production
+writes, no new API or server storage. The page remains /dynasty/ (unlisted).
 
-From the repository root:
-  node --test tests/dynasty/engine.test.mjs
+Windows CMD, from your ND Wiffle repository:
+  node --test tests/dynasty/*.test.mjs
   git status --short
   git add dynasty tests/dynasty README_DYNASTY.txt
-  git commit -m "Add Dynasty phase 1 engine lab"
+  git commit -m "Add Dynasty calibrated ratings and roster-aware drafting"
   git push origin main
 
-WHAT IS FUNCTIONAL
-- Single-season initialization (2021–2026); four/six/eight/ten teams as confirmed.
-- 2021 exact user-supplied 17-player draft; four founding captains and Zyns/Storm/
-  Midnight/Silverbacks draft order. Historic captain lookup for later starts.
-- Historical auto-draft, 2026 protected players, playoff-derived draft ordering.
-- Seeded PA engine, fixed lineups, 3-inning games, 10-run mercy, automatic extra
-  inning runner, no stealing/HBP, weighted pitching limits, reentry and emergency
-  pitchers, series attendance, forfeits, and early playoff clinching.
-- Standings, score history, roster, raw ratings, draft board, batting/pitching
-  leaders, completed-season champion, next draft order, JSON snapshot export.
-- Guest/in-memory preview. No changes to official stats or accounts.
+For older Node versions that do not expand wildcard paths on Windows:
+  node --test tests/dynasty/engine.test.mjs tests/dynasty/ratings.test.mjs tests/dynasty/ui.test.mjs
 
-DATA SOURCES
-The browser reads the site's existing /assets/data.js (2021–25 player seasons and
-rosters) and GETs /api/public/history, /api/public/rosters?season=2026,
-/api/public/stats-live?season=2026&phase=regular, the same for playoffs, and
-/api/public/schedule?season=2026. Historic series JSON is a fallback extracted
-from the existing historical H2H integration archive; no official source is
-modified. For 2026 a populated D1 roster is required; if an endpoint fails, the
-UI reports warnings. 2022/23 schedules are rebuilt to keep eight series per
-team after removal of the Yard Goats. 2026 uses published schedule when present;
-otherwise the preview uses an eight-series balanced reconstruction. Pre-start
-historical series results are archived in the snapshot, not included in sim stats.
+AFTER DEPLOYMENT
+Hard-refresh /dynasty/ and verify ENGINE LAB / 0.2 in the header. Initialize
+2025 or another season. Wait for statistical calibration to finish; the sim
+buttons unlock when training completes. Inspect Roster, player attributes,
+Draft Board and Statistical Calibration. The prospect lab is a sample only;
+it does not add players to the active universe. Reinitialize to use new rules.
+Prior snapshots are not importable yet.
+
+CHANGES
+* BAT, PIT and OVR are 0–100 league-relative percentile ratings derived from
+  model-based historical player skill. Combined value rewards useful two-way
+  ability, not a simple batting/pitching average. BAT/PIT/OVR and eight skills
+  are displayed, along with estimated POT range, attendance and personality.
+* Player offsets are estimated from regular and available modern playoff
+  records, with season-relative expected counts and prior shrinkage. Missing
+  historical pitcher HR allowed remains unknown rather than zero. Players with
+  fewer than 10 career BF have low emergency-pitching ratings. No fielding data
+  exist, so fielding, attendance, clutch and consistency are provisional.
+* Historical rating reference uses players with 35+ classified PA or 30+ BF
+  (fallback to all profiles if insufficient). OVR is based on combined raw
+  batting and pitching value; min/max reference values correspond to 2/98.
+  This is a proxy for peak talent, not an estimate of an actual player's career
+  ceiling. Historical players receive seeded variation and an age-related
+  starting ability gap. Scouting is an uncertain estimate, not true potential.
+* Prospect lab samples correlated skill profiles and a uniform latent peak
+  percentile. 2% below and 2% above the reference bounds in expectation, 40%
+  two-way players in expectation. The exact counts vary by class. Ratings are
+  rounded for display; tails are tested using unrounded underlying value.
+  Eligibility follows provisional agreed weights 80/5/5/2/4/3/1 percent
+  (four-year, sophomore/junior/senior transfers, five/six/seven-year students).
+  This generator is not yet connected to multi-season recruitment.
+* Automatic draft evaluates current OVR, uncertain potential, batting, roster
+  pitching needs, attendance and estimated eligibility. 2021 is still a snake
+  draft; later years remain linear. Actual user-controlled drafts/trades pending.
+* Calibrate six PA outcome probabilities (walk, strikeout, hit conditional on
+  non-K AB, HR conditional on hit, doubles/triples conditional on non-HR hits)
+  against historical regular-season aggregates. Fit on 18 independent training
+  season runs; report before/after using six separate held-out seeds, not the
+  user's seed. Calibration is run in a worker when available with a main-thread
+  fallback. It does not advance the universe RNG, results, or schedule.
+* Calibration dashboard shows historical / before / held-out fitted / your
+  simulated season. Historical classified PA = AB + BB, as some historical
+  recorded PAs do not reconcile with recorded outcomes. The recorded PA count
+  is shown separately. Run scoring, mercy, extra innings and feats are displayed
+  for sim outputs but are not fitted to historical observed rates yet. The
+  calibration may not improve every season/seed; held-out errors are reported.
+
+DATA AND SAFETY
+Uses existing /assets/data.js and GET-only public history, roster, stats-live
+and schedule endpoints. 2026 requires D1 roster. Historical schedule fallback
+is unchanged. No real stats, player records, ratings or awards are modified.
+Only the selected season is played. The preview is in-memory and JSON export
+is for inspection; no account storage or import/resume yet.
 
 EXPLICIT HISTORICAL CORRECTIONS / GAPS
 - 2021 actual static roster has 19 players; user-supplied draft class has 17.
@@ -53,34 +86,23 @@ EXPLICIT HISTORICAL CORRECTIONS / GAPS
   helper implements first-round-to-second and second-to-third with tag; actual
   trade transaction system is not yet implemented.
 
-MODEL AND LIMITATIONS
-Prototype models discrete plate appearance outcomes with shrunk historical
-rates. It does not simulate individual pitches; 1–1 starting count is implicit
-in historical PA outcomes. Historical HR allowed is untracked for many players;
-missing values are not treated as zeros for the power-suppression model. Ratings
-shown are raw comparative values, not calibrated 0–100 or 2nd–98th percentile
-peak talent. Base advancement and fielding are deliberately simplified, not yet
-fully calibrated. Attendance is provisional. A team unable to field an eligible
-pitcher after exhausting all present players is provisionally assigned a loss.
-Pitcher decisions, errors, earned-run attribution and feat eligibility still
-need detailed validation; displayed preview leaders omit W/L/S and ERA.
-No fatigue mechanic. No offseason progression, AI trades, user-managed drafting,
-coach tactics, player mode, skill points, captain succession, generated recruits,
-award ballots, HOF, special events, or account-linked IndexedDB saves yet. JSON
-export is for inspection; import/resume is not implemented in this build.
+TESTING
+20 Node tests passed, including the 12 original regression tests, a 20,000
+prospect generation test, a 2025 aggregate stress calibration, all 98 actual
+2025 roster and batting lines with 60 pitching lines, a complete regular
+season and playoffs, and a DOM-adapter smoke test of the real UI module. The
+fixture is a 2025-only snapshot from assets/data.js, not the full historical
+career or live 2026 dataset. Test fixture names are generated from IDs.
+All .mjs files passed node --check. Actual Chromium navigation was blocked by
+this environment; the browser worker was mocked for the DOM test. Real
+Cloudflare/browser execution and D1 responses remain unverified. See
+ tests/dynasty/test-results.txt for reproducible outputs.
 
-VALIDATION
-11 Node tests passed locally, including 160 simulated series and 100,000
-neutral PA draws, plus a complete 2021 season using source-shaped synthetic data.
-These are smoke tests, not full historical calibration. Browser navigation was
-blocked by the test environment; actual Cloudflare deployment, live endpoint
-responses, and frontend rendering have not been independently verified.
-
-NEXT STEPS
-1. Validate with live D1 and actual historical dataset in browser. Compare league
-   output distributions and calibrate 0–100 ratings and attendance.
-2. Add coach-controlled lineups, pitching substitutions, draft decisions, trades,
-   franchise tags and offseason state transitions.
-3. Add player career, eligibility (up to seven years), progression and captaincy.
-4. Add ballots, All-Star Game, derby, historical awards, records and news.
-5. Add IndexedDB account-associated saves, import/export, Web Worker and full UI.
+NOT YET IMPLEMENTED
+Full scoring/ERA/feat distribution calibration; actual development over seasons,
+coach scouting level effects, interactive coach decisions, player mode, draft
+pick transactions, franchise tags beyond known history, captain succession,
+awards, special events, dynamic offseason and account-associated IndexedDB.
+Next: interactive Coach Mode (draft, lineup, pitching management), then the
+offseason and career lifecycle. Keep the current engine isolated until tested
+with the live data and the other historical years.

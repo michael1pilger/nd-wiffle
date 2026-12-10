@@ -1,4 +1,4 @@
-import {rng,playSeries,standings,totals,draftOrder} from './engine.mjs';
+import {rng,playSeries,standings,totals,draftOrder} from './engine.mjs?v=0.2.0';
 // Preview playoff formats from historical brackets; 2022/23 bracket adjusted for excluded franchise.
 export function nextSeries(u){const index=u.results.filter(s=>!s.playoff).length;if(index>=u.schedule.pairs.length)return false;const [a,b]=u.schedule.pairs[index],r=rng(u.rngState);const s=playSeries(u.teams.find(t=>t.id===a),u.teams.find(t=>t.id===b),{r,base:u.base});u.rngState=r.state;u.results.push(s);return true;}
 export function finishPlayoffs(u){if(u.results.some(s=>s.playoff)||u.results.length<u.schedule.pairs.length)return false;const r=rng(u.rngState),seeds=standings(u.teams,u.results).map(x=>x.id),find=id=>u.teams.find(t=>t.id===id);const match=(a,b,length,round)=>{const s=playSeries(find(a),find(b),{r,base:u.base,length,playoff:true});s.round=round;u.results.push(s);return s.wins[0]>s.wins[1]?a:b};let semifinal;
