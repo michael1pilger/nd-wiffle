@@ -1,4 +1,4 @@
-import {rng,totals,playGame,standings,clamp} from './engine.mjs?v=0.8.0';
+import {rng,totals,playGame,standings,clamp} from './engine.mjs?v=0.9.0';
 const n=x=>Number(x)||0;
 const all=u=>u.teams.flatMap(t=>t.players);
 const ranked=(ps,fn)=>[...ps].sort((a,b)=>fn(b)-fn(a)||a.id.localeCompare(b.id));

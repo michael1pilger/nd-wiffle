@@ -11,223 +11,223 @@ TAP version 13
 # Subtest: Borgie is included from prior-season registry without fake 2025 stat rows; optional supplements and D1 historical rosters
 ok 1 - Borgie is included from prior-season registry without fake 2025 stat rows; optional supplements and D1 historical rosters
   ---
-  duration_ms: 59.326783
+  duration_ms: 97.807023
   type: 'test'
   ...
 # Subtest: attendance distribution spans 20–100%, negative skew and positive talent correlation
 ok 2 - attendance distribution spans 20–100%, negative skew and positive talent correlation
   ---
-  duration_ms: 465.474833
+  duration_ms: 963.313444
   type: 'test'
   ...
 # Subtest: random, chosen team, custom and existing historical player modes preserve unique players
 ok 3 - random, chosen team, custom and existing historical player modes preserve unique players
   ---
-  duration_ms: 58.88593
+  duration_ms: 80.24482
   type: 'test'
   ...
 # Subtest: historical choices use debut and existing captain has managerial rights
 ok 4 - historical choices use debut and existing captain has managerial rights
   ---
-  duration_ms: 9.379313
+  duration_ms: 14.390257
   type: 'test'
   ...
 # Subtest: non-captain live series pauses only on their batting or pitching PA and cannot replace pitcher
 ok 5 - non-captain live series pauses only on their batting or pitching PA and cannot replace pitcher
   ---
-  duration_ms: 13.589856
+  duration_ms: 20.167458
   type: 'test'
   ...
 # Subtest: career leaders aggregate archive and current by ID, historical only before start, no current-season real stats
 ok 6 - career leaders aggregate archive and current by ID, historical only before start, no current-season real stats
   ---
-  duration_ms: 14.005224
+  duration_ms: 22.76712
   type: 'test'
   ...
 # Subtest: player-controlled attendance survives offseason and career follows new draft destination
 ok 7 - player-controlled attendance survives offseason and career follows new draft destination
   ---
-  duration_ms: 148.365245
+  duration_ms: 285.91618
   type: 'test'
   ...
 # Subtest: commissioner eligibility overrides, explicit Coons/Deiser end seasons, no retired player reentry
 ok 8 - commissioner eligibility overrides, explicit Coons/Deiser end seasons, no retired player reentry
   ---
-  duration_ms: 27.577644
+  duration_ms: 62.476282
   type: 'test'
   ...
 # Subtest: excluded IDs removed from historical rows, corrected metadata remains available in audit without inventing appearances
 ok 9 - excluded IDs removed from historical rows, corrected metadata remains available in audit without inventing appearances
   ---
-  duration_ms: 1.365604
+  duration_ms: 12.459955
   type: 'test'
   ...
 # Subtest: historical ranking uses competition ties, lower ERA is better and minimum sample qualification
 ok 10 - historical ranking uses competition ties, lower ERA is better and minimum sample qualification
   ---
-  duration_ms: 1.768873
+  duration_ms: 30.095459
   type: 'test'
   ...
 # Subtest: graduation recap and franchise archives survive a completed season and preserve prior achievements
 ok 11 - graduation recap and franchise archives survive a completed season and preserve prior achievements
   ---
-  duration_ms: 251.977138
+  duration_ms: 490.370566
   type: 'test'
   ...
 # Subtest: 2025 Storm retains Pilger but Glavy and Thompson are graduated before draft
 ok 12 - 2025 Storm retains Pilger but Glavy and Thompson are graduated before draft
   ---
-  duration_ms: 25.848792
+  duration_ms: 77.053365
   type: 'test'
   ...
 # Subtest: manual draft consumes exactly the selected prospect and never duplicates a player
 ok 13 - manual draft consumes exactly the selected prospect and never duplicates a player
   ---
-  duration_ms: 13.669237
+  duration_ms: 30.068939
   type: 'test'
   ...
 # Subtest: tag overrides cannot restore an ineligible Glavy
 ok 14 - tag overrides cannot restore an ineligible Glavy
   ---
-  duration_ms: 18.210489
+  duration_ms: 32.987599
   type: 'test'
   ...
 # Subtest: D1 protected roles are used for historical start when present
 ok 15 - D1 protected roles are used for historical start when present
   ---
-  duration_ms: 8.925548
+  duration_ms: 16.15795
   type: 'test'
   ...
 # Subtest: user lineup is fixed and manual pitcher reenters or remains until limit
 ok 16 - user lineup is fixed and manual pitcher reenters or remains until limit
   ---
-  duration_ms: 3.256221
+  duration_ms: 6.008377
   type: 'test'
   ...
 # Subtest: live series commit once; usage, box score and standings are conserved
 ok 17 - live series commit once; usage, box score and standings are conserved
   ---
-  duration_ms: 4.031072
+  duration_ms: 7.126285
   type: 'test'
   ...
 # Subtest: quick and live same seed/default decisions reconcile (no manual pitcher control)
 ok 18 - quick and live same seed/default decisions reconcile (no manual pitcher control)
   ---
-  duration_ms: 2.640701
+  duration_ms: 6.393526
   type: 'test'
   ...
 # Subtest: sort numeric percentages and rates with nulls last in either direction
 ok 19 - sort numeric percentages and rates with nulls last in either direction
   ---
-  duration_ms: 0.492334
+  duration_ms: 0.920372
   type: 'test'
   ...
 # Subtest: official HOF injection skipped for Dynasty paths but not real site
 ok 20 - official HOF injection skipped for Dynasty paths but not real site
   ---
-  duration_ms: 21.323313
+  duration_ms: 51.687204
   type: 'test'
   ...
 # Subtest: season expansion and exact inaugural list
 ok 21 - season expansion and exact inaugural list
   ---
-  duration_ms: 1.309599
+  duration_ms: 1.879411
   type: 'test'
   ...
 # Subtest: half-out units, legal thresholds, unlimited Game 7
 ok 22 - half-out units, legal thresholds, unlimited Game 7
   ---
-  duration_ms: 0.17231
+  duration_ms: 0.268082
   type: 'test'
   ...
 # Subtest: base advancement and loaded walk
 ok 23 - base advancement and loaded walk
   ---
-  duration_ms: 0.288736
+  duration_ms: 0.594873
   type: 'test'
   ...
 # Subtest: double play can exceed limit by one out
 ok 24 - double play can exceed limit by one out
   ---
-  duration_ms: 0.121033
+  duration_ms: 0.185969
   type: 'test'
   ...
 # Subtest: regular always three games, playoff stops at clinch
 ok 25 - regular always three games, playoff stops at clinch
   ---
-  duration_ms: 113.624184
+  duration_ms: 213.334857
   type: 'test'
   ...
 # Subtest: forfeit scores, mutual forfeit
 ok 26 - forfeit scores, mutual forfeit
   ---
-  duration_ms: 0.530963
+  duration_ms: 1.884518
   type: 'test'
   ...
 # Subtest: deterministic seeded output and aggregate accounting
 ok 27 - deterministic seeded output and aggregate accounting
   ---
-  duration_ms: 1.373867
+  duration_ms: 27.234559
   type: 'test'
   ...
 # Subtest: draft order based on round and eliminator finish; traded picks shift
 ok 28 - draft order based on round and eliminator finish; traded picks shift
   ---
-  duration_ms: 1.500678
+  duration_ms: 6.166755
   type: 'test'
   ...
 # Subtest: balanced reconstructed schedules and historical schedule
 ok 29 - balanced reconstructed schedules and historical schedule
   ---
-  duration_ms: 1.894733
+  duration_ms: 15.283969
   type: 'test'
   ...
 # Subtest: full 2021 season from source-shaped fixture; exact roster conservation
 ok 30 - full 2021 season from source-shaped fixture; exact roster conservation
   ---
-  duration_ms: 44.056066
+  duration_ms: 106.941672
   type: 'test'
   ...
 # Subtest: conditional PA distribution smoke calibration
 ok 31 - conditional PA distribution smoke calibration
   ---
-  duration_ms: 38.193016
+  duration_ms: 45.197535
   type: 'test'
   ...
 # Subtest: draft format reverses even rounds only in 2021; later drafts stay linear
 ok 32 - draft format reverses even rounds only in 2021; later drafts stay linear
   ---
-  duration_ms: 0.432634
+  duration_ms: 0.73932
   type: 'test'
   ...
 # Subtest: incomplete 2024 and 2026 schedules rebuilt to exactly eight series for every franchise
 ok 33 - incomplete 2024 and 2026 schedules rebuilt to exactly eight series for every franchise
   ---
-  duration_ms: 3.022227
+  duration_ms: 2.615175
   type: 'test'
   ...
 # Subtest: academic eligibility: Glavy has four normal seasons, direct 2025 start permits historical exception without extension
 ok 34 - academic eligibility: Glavy has four normal seasons, direct 2025 start permits historical exception without extension
   ---
-  duration_ms: 0.239071
+  duration_ms: 0.224246
   type: 'test'
   ...
 # Subtest: postseason calls up available roster rather than forfeiting; regular season still forfeits
 ok 35 - postseason calls up available roster rather than forfeiting; regular season still forfeits
   ---
-  duration_ms: 41.735023
+  duration_ms: 67.794568
   type: 'test'
   ...
 # Subtest: awards, all-star, derby, bracket and HOF finalize once; exhibits do not alter league standings
 ok 36 - awards, all-star, derby, bracket and HOF finalize once; exhibits do not alter league standings
   ---
-  duration_ms: 136.62291
+  duration_ms: 185.825721
   type: 'test'
   ...
 # Subtest: scoring plays have actual run annotation and style class
 ok 37 - scoring plays have actual run annotation and style class
   ---
-  duration_ms: 0.504653
+  duration_ms: 0.503836
   type: 'test'
   ...
 # Starting OVR distribution (min/p10/p25/median/p75/p90/max): [
@@ -237,79 +237,79 @@ ok 37 - scoring plays have actual run annotation and style class
 # Subtest: smooth rating spread: 2,000 generated prospects no 0–10 collapse, peak anchors unchanged
 ok 38 - smooth rating spread: 2,000 generated prospects no 0–10 collapse, peak anchors unchanged
   ---
-  duration_ms: 140.361453
+  duration_ms: 163.084775
   type: 'test'
   ...
 # Subtest: trade current players 1-for-1; reject captain, unequal count, and unfair offers
 ok 39 - trade current players 1-for-1; reject captain, unequal count, and unfair offers
   ---
-  duration_ms: 37.711187
+  duration_ms: 40.82377
   type: 'test'
   ...
 # Subtest: future pick exchange follows origin and shifts after franchise tag; captain horizon enforced
 ok 40 - future pick exchange follows origin and shifts after franchise tag; captain horizon enforced
   ---
-  duration_ms: 246.301897
+  duration_ms: 268.085423
   type: 'test'
   ...
 # Subtest: current draft pick exchange and roster conservation; slot identity is stable
 ok 41 - current draft pick exchange and roster conservation; slot identity is stable
   ---
-  duration_ms: 28.642418
+  duration_ms: 15.448892
   type: 'test'
   ...
 # Subtest: multi-season lifecycle 2027–2031: target 120, no resurrected graduates, archive and captain continuity
 ok 42 - multi-season lifecycle 2027–2031: target 120, no resurrected graduates, archive and captain continuity
   ---
-  duration_ms: 1288.98219
+  duration_ms: 1565.90204
   type: 'test'
   ...
 # Subtest: scorebug uses real occupied bases, escaped names, inning, outs and score
 ok 43 - scorebug uses real occupied bases, escaped names, inning, outs and score
   ---
-  duration_ms: 0.68167
+  duration_ms: 0.927702
   type: 'test'
   ...
 # Subtest: historical expansion from inaugural universe: founders join original franchises, debut-year recruits drafted once
 ok 44 - historical expansion from inaugural universe: founders join original franchises, debut-year recruits drafted once
   ---
-  duration_ms: 152.652087
+  duration_ms: 232.774347
   type: 'test'
   ...
 # Subtest: fairness rejection does not mutate universe
 ok 45 - fairness rejection does not mutate universe
   ---
-  duration_ms: 11.392677
+  duration_ms: 28.161275
   type: 'test'
   ...
 # Subtest: supplied historical rosters have exact player counts and team assignments; historical start redrafts unprotected players
 ok 46 - supplied historical rosters have exact player counts and team assignments; historical start redrafts unprotected players
   ---
-  duration_ms: 111.457085
+  duration_ms: 187.509011
   type: 'test'
   ...
 # Subtest: series earns XP exactly once; all roster members earn similar baseline; AI spends its points
 ok 47 - series earns XP exactly once; all roster members earn similar baseline; AI spends its points
   ---
-  duration_ms: 104.756694
+  duration_ms: 119.468033
   type: 'test'
   ...
 # Subtest: player skills consume points, affect ability, and carry independently into next season
 ok 48 - player skills consume points, affect ability, and carry independently into next season
   ---
-  duration_ms: 36.860712
+  duration_ms: 80.464474
   type: 'test'
   ...
 # Subtest: manager progression is independent and scouting gets narrower
 ok 49 - manager progression is independent and scouting gets narrower
   ---
-  duration_ms: 25.740609
+  duration_ms: 28.00836
   type: 'test'
   ...
 # Subtest: availability decisions have durable consequences, no repeat in same series
 ok 50 - availability decisions have durable consequences, no repeat in same series
   ---
-  duration_ms: 25.971092
+  duration_ms: 29.881457
   type: 'test'
   ...
 # Generated sample: { below: 0.01895, above: 0.02035, twoWay: 0.39775 }
@@ -318,57 +318,93 @@ ok 50 - availability decisions have durable consequences, no repeat in same seri
 # Subtest: historical targets use classified PA, not missing outcomes
 ok 51 - historical targets use classified PA, not missing outcomes
   ---
-  duration_ms: 0.744515
+  duration_ms: 0.807091
   type: 'test'
   ...
 # Subtest: rating axes are bounded, ordered, and invertible at historical extremes
 ok 52 - rating axes are bounded, ordered, and invertible at historical extremes
   ---
-  duration_ms: 0.773149
+  duration_ms: 0.562534
   type: 'test'
   ...
 # Subtest: historical player ratings, role and uncertain potential are deterministic
 ok 53 - historical player ratings, role and uncertain potential are deterministic
   ---
-  duration_ms: 3.127216
+  duration_ms: 2.727804
   type: 'test'
   ...
 # Subtest: generated prospect peak tails and two-way mix over 20,000 players
 ok 54 - generated prospect peak tails and two-way mix over 20,000 players
   ---
-  duration_ms: 466.860366
+  duration_ms: 446.279199
   type: 'test'
   ...
 # Subtest: AI selects pitcher to address roster need when prospects otherwise comparable
 ok 55 - AI selects pitcher to address roster need when prospects otherwise comparable
   ---
-  duration_ms: 0.570683
+  duration_ms: 0.645298
   type: 'test'
   ...
 # Subtest: held-out calibration on mixed roster stress fixture with real 2025 league targets; isolated RNG
 ok 56 - held-out calibration on mixed roster stress fixture with real 2025 league targets; isolated RNG
   ---
-  duration_ms: 603.838357
+  duration_ms: 830.833322
   type: 'test'
   ...
 # Subtest: real 2025 roster and season rows: complete redraft, calibration, season, playoffs
 ok 57 - real 2025 roster and season rows: complete redraft, calibration, season, playoffs
   ---
-  duration_ms: 476.118297
+  duration_ms: 724.279583
+  type: 'test'
+  ...
+# Subtest: account identity is scoped to authenticated server user, guest and failure do not persist
+ok 58 - account identity is scoped to authenticated server user, guest and failure do not persist
+  ---
+  duration_ms: 1.384297
+  type: 'test'
+  ...
+# Subtest: v0.8 raw snapshot migration, v0.9 envelope, invalid data rejection
+ok 59 - v0.8 raw snapshot migration, v0.9 envelope, invalid data rejection
+  ---
+  duration_ms: 83.590616
+  type: 'test'
+  ...
+# Subtest: career decision and development checkpoint are persistent and cannot credit twice
+ok 60 - career decision and development checkpoint are persistent and cannot credit twice
+  ---
+  duration_ms: 54.607848
+  type: 'test'
+  ...
+# Subtest: explicit moment result contains the actual controlled play; checkpoint replays exact seed and choices
+ok 61 - explicit moment result contains the actual controlled play; checkpoint replays exact seed and choices
+  ---
+  duration_ms: 45.715822
+  type: 'test'
+  ...
+# Subtest: player history identifies actual draft pick rather than end-of-season team
+ok 62 - player history identifies actual draft pick rather than end-of-season team
+  ---
+  duration_ms: 29.693876
+  type: 'test'
+  ...
+# Subtest: save-store named slots, account separation, revisions and delete using IndexedDB transaction double
+ok 63 - save-store named slots, account separation, revisions and delete using IndexedDB transaction double
+  ---
+  duration_ms: 44.8215
   type: 'test'
   ...
 # Subtest: dashboard module: initialization, calibration, attributes, prospect preview, season, playoffs
-ok 58 - dashboard module: initialization, calibration, attributes, prospect preview, season, playoffs
+ok 64 - dashboard module: initialization, calibration, attributes, prospect preview, season, playoffs
   ---
-  duration_ms: 2039.359347
+  duration_ms: 2746.191325
   type: 'test'
   ...
-1..58
-# tests 58
+1..64
+# tests 64
 # suites 0
-# pass 58
+# pass 64
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3155.497339
+# duration_ms 4903.303275

@@ -1,4 +1,4 @@
-import {allowedHistorical,excludedPlayers} from './eligibility.mjs?v=0.8.0';
+import {allowedHistorical,excludedPlayers} from './eligibility.mjs?v=0.9.0';
 // Commissioner-provided roster lists, not simulated team assignments.
 // Canonical IDs retain registry identities (Pat Fitz / Will Stevens etc.).
 const lists={
